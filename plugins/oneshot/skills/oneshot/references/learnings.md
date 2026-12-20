@@ -50,3 +50,10 @@ Une ligne par voix : concept → perso → modèle Flora et voix → run Flora �
 - Perso Pixar (rendu solo `2cf4489c-618f-4092-b146-91973a918b45`) en @Image1 + extrait Ingrid de 14 s en @Audio1, réplique différente de l'extrait, clip de 10 s 9:16 (`fb69dde9-4ba6-40c4-91e1-68d5f322650c`, ~3 min de rendu, 10 crédits).
 - **Voix reprise, validée par Victor (« c'est top »).** Décision : Muse 2 pour tous les types, voix des persos toujours par extrait validé en référence.
 - Victor ne peut pas écouter les liens Flora : toujours envoyer les voix en fichiers joints.
+
+## 2026-12-20 — Répartition des moteurs (décision de Victor)
+
+- Banc d'essai Muse 2 / MAGI-2 / Happy Wan (4 tests × 3 moteurs, 8 s, 9:16) : Muse a le meilleur jeu d'acteur pour les persos qui parlent ; les trois se valent en UGC réaliste et sur l'étiquette du flacon (Happy Wan un peu flou en mouvement) ; MAGI-2 respecte le mieux le décor.
+- Prix hors promo Muse (2,75 crédits/s annoncé) : Muse devient le plus cher. Décision : **Muse uniquement pour les plans où quelqu'un parle à l'écran ; Happy Wan 720p par défaut pour tous les plans muets** (chansons, visuels de voix off, inserts, b-roll) ; MAGI-2 en alternative.
+- Vidéos mixtes : une seule voix Flora définie au début, reprise en voix off (Flora) et en @Audio des clips Muse. Fin de la « double vidéo » (vidéo parlée en arrière-plan + b-roll).
+- À vérifier sur la première prod : même perso identique entre ses plans Muse et ses plans Happy Wan.
