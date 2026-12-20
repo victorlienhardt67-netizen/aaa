@@ -12,7 +12,7 @@ Règles de mise à jour :
 1. Quand un texte est donné en entier (blocs « Texte à mettre »), reprends-le **mot pour mot**, puis adapte seulement les noms d'outils si ton environnement les appelle autrement. Les noms de modèles et de paramètres (`muse_video_2_0`, `happy_wan`, `resolution: 720p`, `image_references`, `audio_references`…) ne changent pas.
 2. Quand seule une phrase change, la nouvelle phrase est donnée entre guillemets ou dans un bloc.
 3. Les mentions de Kling ou d'Omni qui restent dans le texte sont **historiques** (« constaté avec Kling », « tourné alors en Omni 1.2 ») : on les garde comme telles. Aucun nouveau plan ne se génère en Kling, Omni ou Seedance dans `oneshot`.
-4. Les versions complètes à jour sont jointes à ce document : `oneshot_SKILL.md`, `oneshot_learnings.md`, `traduction_SKILL.md`. **En cas de doute ou d'écart, ces fichiers font foi.**
+4. Ce document se suffit à lui-même : tout ce qui change y est, avec le texte exact des parties nouvelles ou réécrites.
 5. À la fin, passe la liste de contrôle de la partie 5.
 
 ---
@@ -435,7 +435,7 @@ Toujours le nom du perso avant sa réplique (jamais « he says »), une seule bo
 
 ### 3.19 Annexe D (drama) : passée en Muse 2
 
-Titre : « Annexe D — BRANCHE DRAMA : personnages qui parlent, voix françaises, Muse 2 ». Le texte complet est dans `oneshot_SKILL.md` ; les changements :
+Titre : « Annexe D — BRANCHE DRAMA : personnages qui parlent, voix françaises, Muse 2 ». Ce qui change, pour comprendre (le texte complet à mettre suit) :
 - Intro : la branche est « passée en Muse 2 le 20/12/2026 ». Elle remplace les étapes **3 à 7** (découpage et clips) ; les étapes **0 à 2 ter** s'appliquent. Objectif ajouté : voix « identiques d'un clip à l'autre ».
 - D0 : point 3 = « **Voix** : 3 propositions par perso qui parle (étape 2 ter) ; Victor choisit à l'oreille, perso par perso. » Point 5 : frames seulement « si retenues en 1c » ; en références seules, la fiche de plan (D3) et les vues vides en @Image suffisent. Point 6 : « Muse pour les répliques (D4), Happy Wan 720p pour les plans muets (inserts d'objet, réactions sans parole, plans d'ambiance), mêmes références ». Point 7 : ajouter « Puis les 4 langues si elles ont été demandées en 1a (étape 9). »
 - D1 : la voix vient de l'extrait validé (étape 2 ter) ; le prompt ne décrit plus le timbre, il dirige le **jeu**. Les blocs de voix en anglais (Hélène, Marc, Léa) deviennent des descriptions en français qui servent de repères pour choisir les propositions. L'essai de voix en clips de 4 s (2 à 4 directions) disparaît. Le point sur la hauteur de voix devient : « Avec Omni, la hauteur de voix d'un perso bougeait d'un clip à l'autre (Marc : 169 Hz paniqué, 93 Hz froid). Avec la voix en référence, elle doit rester la même : comparer la hauteur entre les clips du perso et refaire celui qui s'écarte. »
@@ -444,9 +444,86 @@ Titre : « Annexe D — BRANCHE DRAMA : personnages qui parlent, voix française
 - D4 réécrite : « Réglages Muse pour le drama (à confirmer sur la première prod) » : `muse_video_2_0`, `generate`, 9:16 ; avec frame de départ `The video opens exactly on @Image1.` ; clips parlés 5 s (ou plus si la réplique l'exige, ≈ 2,5 mots/s) ; clips muets en Happy Wan 720p, 3 à 4 s, persos présents `mouths stay closed` ; `exactly once… with no repeated words` ; objet tenu (inchangé) ; filtre de sécurité (constaté avec Omni, à garder) ; références seules : vérifier que le décor tient, sinon frame de départ ; `video_extend` non testé.
 - D5 : « la méthode reste un plan par clip » (supprimer « depuis une frame de départ ») ; dans « À ne pas reprendre », supprimer « les références seules sans frame de départ ».
 
-### 3.20 Annexe E (chanson) : références seules, Happy Wan 720p
+Texte à mettre (remplace toute l'annexe D) :
 
-Titre : « Annexe E — BRANCHE CHANSON : pubs hooks + body et clips sur chanson complète ». Le texte complet est dans `oneshot_SKILL.md` ; les changements :
+````markdown
+## Annexe D — BRANCHE DRAMA : personnages qui parlent, voix françaises, Muse 2
+
+Validée par Victor le 22/11/2026 sur un drama 3D de 22 s à trois persos (Hélène, Marc, Léa ; tourné alors en Omni 1.2, projet `BENCH-DRAMA-PIXAR-OMNI12`), passée en Muse 2 le 20/12/2026. Cette branche ne sert **que** pour ce style : drama, personnages qui se parlent, voix françaises. Elle remplace les étapes 3 à 7 pour le découpage et les clips ; les étapes 0 à 2 ter s'appliquent. Objectif : on ressent l'émotion, les voix sont naturelles et identiques d'un clip à l'autre, et rien n'est incohérent (bon perso qui parle, bon regard, même décor, même place).
+
+### D0. Le déroulé, dans cet ordre
+
+1. **Écriture** : scène, répliques, découpage en moments clés, une fiche par plan (D3) et une fiche par lieu (D5).
+2. **Casting** : 3 options par perso principal, Victor choisit, puis une planche par perso (étape 2 et 2 bis du skill), sans texte ni légende. Victor valide.
+3. **Voix** : 3 propositions par perso qui parle (étape 2 ter) ; Victor choisit à l'oreille, perso par perso.
+4. **Décor** : trois vues vides par lieu (D2). Victor valide une fois.
+5. **Frames** (si retenues en 1c) : une par plan, sur les moments clés (D2). Contrôles, puis planche numérotée. Victor valide, sauf s'il a demandé la preview directement. En références seules : la fiche de plan (D3) et les vues vides en @Image suffisent.
+6. **Clips** : Muse pour les répliques (D4), Happy Wan 720p pour les plans muets (inserts d'objet, réactions sans parole, plans d'ambiance), mêmes références ; puis contrôles (D3) ; refaire seulement les clips fautifs et le dire.
+7. **Livraison** : preview montée bout à bout dans le chat (voix égalisées, coupes sur la parole) + un zip des clips Higgsfield d'origine numérotés dans l'ordre, non recompressés, sans aucun texte incrusté. Dire quel fichier est quoi. Puis les 4 langues si elles ont été demandées en 1a (étape 9).
+
+### D1. Voix : émotionnelles et naturelles, à chaque fois
+
+La voix elle-même vient de l'extrait validé (étape 2 ter) : c'est lui qui la fixe. Le prompt ne décrit plus le timbre, il dirige le **jeu**. Ce qui sonnait IA : les étiquettes techniques (`baritone`, `soprano`, `smooth`, `teasing drawl`, `almost murmured`, `voice acting`). Ce qui sonne humain :
+
+1. **Choisir les propositions comme on choisit une personne, pas une voix** : un·e [âge] ans ordinaire, pas un acteur ni une voix off, avec 2-3 traits concrets, une diction de tous les jours, de petites respirations. La voix colle au physique du perso (âge, corpulence).
+2. **Jouer l'émotion par le corps**, dans le bloc SHOT, avant et pendant la réplique : il déglutit, bute sur le premier mot, souffle par le nez, chuchote entre ses dents, la voix se casse sur les deux derniers mots, puis il ferme la bouche. Une émotion précise par réplique (paniqué, honteux, furieux à voix basse), jamais « amused » ou « teasing » seuls.
+3. **Écrire le texte comme on parle** : « c'est pas ce que tu crois », hésitations, prénom en début de phrase. Si Victor impose un texte mot pour mot, le garder tel quel.
+4. Dans chaque clip du perso : `in the voice from @AudioN`, `says in everyday spoken French from France, the way a real person talks`.
+
+Descriptions validées par Victor (repères pour choisir les propositions de voix) :
+- Hélène (47 ans) : une femme d'une petite cinquantaine, alto chaude et basse, un peu voilée, douce et posée, une voix maternelle, jamais aiguë ni juvénile ; jeu : menton qui tremble, elle déglutit, voix qui se casse sur les derniers mots.
+- Marc (50 ans) : un homme ordinaire de cinquante ans, voix naturelle et basse, un peu enrouée, la gorge sèche, rythme irrégulier, petites respirations, diction imparfaite.
+- Léa (20 ans) : une femme ordinaire de vingt ans, voix naturelle, légère, fine et claire, diction de tous les jours, respirations audibles ; jeu : chuchoté paniqué entre ses dents.
+
+Avec Omni, la hauteur de voix d'un perso bougeait d'un clip à l'autre (Marc : 169 Hz paniqué, 93 Hz froid). Avec la voix en référence, elle doit rester la même : comparer la hauteur entre les clips du perso et refaire celui qui s'écarte.
+
+### D2. Décor : il n'est jamais redessiné
+
+Deux méthodes refusées par Victor : générer chaque frame séparément (le décor change à chaque plan) et recadrer de grandes scènes (un seul côté de la pièce, trop lourd sur 3-4 min). Méthode retenue :
+
+1. **Par lieu, trois vues vides en 16:9 4K** (`nano_banana_2`, `resolution: 4k`) : de face, caméra côté A, caméra côté B. Faire la vue de face d'abord (pièce vide, liste d'accessoires courte et figée), puis les deux autres avec la première en référence (`the exact same empty room… from a new camera position…`). Une fois validées, elles ne changent plus. Elles servent de **références décor** (@Image) dans chaque clip du lieu, avec ou sans frame de départ.
+2. **Frame de départ retenue : chaque frame = un morceau d'une vue + les persos ajoutés.** Recadrer la vue en 9:16 au cadrage voulu (Pillow), l'envoyer (`media_upload` → `curl PUT` → `media_confirm`), puis `nano_banana_2` 2k : `Image 1 is the background plate: keep it exactly… Do not add, remove or move any object. Only add [persos]…`, planches persos en références.
+3. **Changement de pose dans le même cadre** : éditer la frame précédente (`Keep image 1 exactly… Only change the poses and expressions`), ne pas repartir du décor.
+4. **Plans parlés à deux** : celui à qui on parle est de dos au premier plan, en amorce floue ; une seule bouche visible. Un troisième perso visible est déclaré muet (`does not speak, mouth stays closed`).
+5. **Tenue et accessoires écrits dans chaque prompt** (la cravate de Marc a disparu une fois). Personne ne tient un objet déjà posé dans le décor.
+6. **Un plan par moment clé**, pas à intervalle fixe : un plan dure 4 s ou 7 s selon ce qui s'y joue. Varier les cadres et les vues : large, plan à deux, gros plan, insert d'objet.
+7. **Une action clé se voit en entier.** Retour de Victor : la boîte cadeau était déjà au sol au début de l'insert. Il faut la voir tomber des mains jusqu'au sol : frame de départ avec l'objet dans les mains, et le prompt décrit la chute et l'impact.
+
+### D3. Fiche de plan et contrôles
+
+Fiche remplie avant le premier clip : lieu et vue · qui est dans le cadre et à quelle place (place fixe par perso, notée une fois) · qui parle, à qui, regard vers où · état de chaque perso (tenue, objets en main, larmes) · moment clé et émotion · durée · frame de départ oui / non.
+
+Blocs du prompt vidéo, dans cet ordre : `ASSET ROLES` (chaque @Image et @Audio), `CONTEXT` (qui est qui : mari, femme, maîtresse), `CAST` (chaque nom relié à ce qu'on voit : tenue, place dans le cadre, de dos ou de face), `EYELINES` (`MARC keeps his eyes on HÉLÈNE in the left foreground the whole time; he never looks at LÉA and never at the camera`), `SHOT`, la réplique (`[PERSO], in the voice from @AudioN, says…`), `AUDIO` (`only this line is spoken, once… No music. No subtitles, no on-screen text`).
+
+Contrôles après chaque frame : fond comparé à la vue vide, tenue comparée à la planche, place et regard comparés à la fiche. Après chaque clip : bande d'images (4 par seconde sur la première seconde et demie), mots transcrits, hauteur de voix, objets en double, perso qui change de place, décor comparé à la vue vide.
+
+### D4. Réglages Muse pour le drama (à confirmer sur la première prod)
+
+- `muse_video_2_0`, `generate`, 9:16 (tarif : voir « Les moteurs »). `In a single continuous shot, no scene cuts.` ; avec frame de départ : `The video opens exactly on @Image1.`
+- Clips parlés : **5 s** (une réplique courte), avec `finished before the fourth second`, ou plus long si la réplique l'exige (≈ 2,5 mots/s). Clips muets : Happy Wan 720p, 3 à 4 s, recoupés au montage ; persos présents déclarés `mouths stay closed`.
+- Écrire `exactly once… with no repeated words` (une réplique a été dite deux fois avec Omni).
+- Objet tenu : `It stays held by the same arm from the first to the last frame; no second [objet] ever appears`.
+- Filtre de sécurité (constaté avec Omni, à garder) : « femme en larmes + homme au premier plan » et « mari méprisant qui toise sa femme » étaient bloqués. Reformuler en scène de famille (`a quiet dramatic conversation between a husband and wife`), enlever `contempt`, `looks her up and down`, `looking down at her`.
+- Références seules : avec Omni, le décor était réinventé. Avec Muse, vérifier sur la première prod ; si le décor change d'un plan à l'autre malgré les vues vides en référence, passer ces plans en frame de départ.
+- `video_extend` (prolonger un clip) : non testé chez nous.
+
+### D5. Axe, lumière, objets, fin de plan (ajouté le 26/11/2026)
+
+Six règles reprises de l'analyse des prompts de Short Drama Studio (Higgsfield), demandées par Victor. Elles **complètent** D2 à D4 sans rien remplacer : la méthode reste un plan par clip. Elles ne s'appliquent qu'à la branche drama.
+
+1. **Fiche de lieu : l'axe caméra.** Par lieu, noter une fois la ligne entre les persos qui se parlent et le côté de cette ligne où la caméra reste. Les vues côté A et côté B (D2 point 1) sont prises du même côté de la ligne, pour que chaque perso garde son côté d'écran dans le champ et le contrechamp, et que l'amorce floue reste toujours du même côté. Noter pour chaque vue qui est à gauche et qui est à droite de l'écran. Une vue qui inverse les côtés ne sert pas pour cet échange. Dans le prompt vidéo, à la fin de `CAST` : `The camera stays on the [window] side of the room: CLAIRE holds screen right, MARC screen left.`
+2. **Une phrase de lumière par lieu et par moment.** Elle nomme la source, ce qu'elle éclaire et ce qui reste dans l'ombre (`The bedside lamp lights the pillows and the side of the bed; the door and the mirror stay dark`). Elle est recopiée mot pour mot dans chaque prompt de frame et de clip du lieu. Le même lieu à un autre moment (nuit, matin) a sa propre phrase, figée elle aussi. Quand le style a une mini-bible (étape 2), la phrase suit son régime de lumière.
+3. **Taille réelle des objets.** Une ligne par objet qui compte, dans les prompts de frame et dans `CAST` : `at its real size: fits in a closed hand` (flacon : à l'échelle d'une main, comme à l'étape 3 ; brosse visage : environ un tiers de la largeur du visage).
+4. **Chacun une seule fois.** Dans `CAST` : `In frame only: CLAIRE and MARC. Each character appears once; no one else enters the frame; background people never copy the face or hair of a main character.`
+5. **Fin de plan tenue, jamais figée.** Après la réplique, le perso garde son regard et sa place jusqu'à la dernière image, en restant vivant : `…her eyes stay on him, she keeps breathing, eyes alive`. Pas de nouveau geste dans la dernière seconde : la coupe au montage est propre. Ce n'est pas une image gelée ; un clip qui se fige reste un défaut à refaire.
+6. **Sons naturels nommés.** Dans `AUDIO`, après la réplique : le son de l'action visible, un seul par clip (`Natural sounds of the room only: the door slams shut`), puis `No added sound effects: no whoosh, no impact hit, no riser.`
+
+À ne pas reprendre de Short Drama Studio : plusieurs plans avec timecodes dans un seul clip pour un dialogue (plans d'une seconde, images parasites), les mots de jeu que le filtre bloque (D4 : `contempt`, `looks her up and down`), les fenêtres de parole à la seconde (inutiles avec une réplique par clip).
+````
+
+### 3.20 Annexe E (chanson) : références seules, Happy Wan 720p, nouvelle E8
+
+Titre : « Annexe E — BRANCHE CHANSON : pubs hooks + body et clips sur chanson complète ». Ce qui change, pour comprendre (le texte complet à mettre suit) :
 - Intro : « passée en **références seules** le 20/12/2026 et en **Happy Wan 720p** le même jour (le process ne change pas, seul le moteur change ; Muse seulement pour un plan où un perso parle ou chante, E8) ». Elle s'ajoute aux étapes 0 à **9**. Plus de question Kling.
 - E0 : point 3 ajoute « et voix des persos qui parlent ou chantent (E8) » ; point 5 = « **Références complètes** par plan (E5) ; frames seulement pour les plans retenus en 1c ».
 - E2 : nouvelle puce « **La chanson n'est pas donnée au moteur vidéo en référence** (sauf E8) : une pub a 3 à 5 versions sur un body commun, un body calé sur une version serait décalé sur les autres, et le calage se fait au montage. » « Une frame par moment clé » devient « **Un plan par moment clé** » et « **Chaque angle est décidé par nous**, dans la fiche de plan et le prompt (cadrage, axe, mouvement de caméra) : on ne laisse pas le modèle choisir les coupes. » La fin reprend le plan d'ouverture : « rime : frame de départ pour ces deux plans, la seconde en éditant la première ».
@@ -455,9 +532,82 @@ Titre : « Annexe E — BRANCHE CHANSON : pubs hooks + body et clips sur chanson
 - E5 réécrite : « Références par plan (et frames quand elles sont retenues) ». Par défaut références seules ; texte à l'écran = image exacte de l'écran en référence + texte exact entre guillemets + `text never changes, never morphs` (frame de départ si le texte se déforme) ; frame de départ pour les plans retenus en 1c ; action clé décrite du début à la fin dans le prompt.
 - E6 : Happy Wan 720p (`generate_audio: false`), clips muets (`No speech, no voice, no music`) ; plus d'`end_image` sur les plans moyens ; plans longs : prompt shot par shot avec timecodes repartant de 0. Ordre de grandeur : ≈ 260 s de clips pour une chanson de 4 min, ≈ 520 crédits (≈ 26 €). Flacon en gros plan ou décor qui dérive après deux relances : frame de départ (`start_image` seule), sinon MAGI-2.
 - E7 : contrôle ajouté « décor ou place qui change ».
-- Nouvelle **E8**, texte à mettre :
+- Nouvelle **E8** : persos qui parlent ou chantent sur une chanson (clips Muse, `voice` en mode `duck`).
+
+Texte à mettre (remplace toute l'annexe E, E8 comprise) :
 
 ````markdown
+## Annexe E — BRANCHE CHANSON : pubs hooks + body et clips sur chanson complète
+
+Validée par Victor le 22/11/2026 après analyse de 16 prods sur chanson, passée en **références seules** le 20/12/2026 et en **Happy Wan 720p** le même jour (le process ne change pas, seul le moteur change ; Muse seulement pour un plan où un perso parle ou chante, E8). Elle s'applique **dès que l'audio est une chanson** (hooks + body sur pistes Suno, ou clip sur une chanson complète), sans poser la question. Elle s'ajoute aux étapes 0 à 9 et **prime en cas de conflit** ; `montage.py` et la livraison ne changent pas. Objectif : un clip émouvant, en accord avec la musique, où tout reste cohérent (place des persos, objets, décors) pendant que les angles varient souvent.
+
+Ce qui faisait refaire, par fréquence : l'état de l'héroïne (trop mince, trop exagérée, air enceinte, le modèle qui la regonfle, une autre femme), le flacon, les incohérences de scène (persos placés différemment d'un plan à l'autre, comme sur le clip du mariage ; perso ou objet en trop), les images parasites, la méthode changée en cours de prod, les pistes Suno coupées avant la fin.
+
+### E0. Le déroulé, dans cet ordre
+
+1. **Piste** contrôlée (E1).
+2. **Moments clés** listés et soumis à Victor dans le plan de prod, avant la première image (E2).
+3. **Flacon, casting complet, états de l'héroïne** (E3), et voix des persos qui parlent ou chantent (E8).
+4. **Lieux** : vues vides et plan de placement (E4).
+5. **Références complètes** par plan (E5) ; frames seulement pour les plans retenus en 1c.
+6. **Clips** (E6), **contrôles** (E7), puis previews, montage et livraison (étapes 6 et 7).
+
+Refusé par Victor : la maquette en diaporama avant les clips (elle rallonge trop la prod). Ne pas la proposer.
+
+### E1. La piste d'abord
+
+- Dès que les pistes sont là : `montage.py transcribe`, puis vérifier pour **chaque version** que la chanson va jusqu'au bout (la dernière phrase du brief est chantée : offre, bouton) et comparer les paroles chantées au brief. Constaté : versions Suno coupées avant la fin (versions 3 et 5 sur plusieurs prods), chanson plus longue que le brief, paroles différentes.
+- Tout écart est dit à Victor dans le plan de prod, avant la première image. Par défaut, les visuels suivent ce qui est chanté.
+- **La chanson n'est pas donnée au moteur vidéo en référence** (sauf E8) : une pub a 3 à 5 versions sur un body commun, un body calé sur une version serait décalé sur les autres, et le calage se fait au montage.
+
+### E2. Le découpage suit la chanson
+
+- **Un plan par moment clé** : une parole forte, un changement d'état, le produit, un écran, une action. Jamais d'intervalle fixe. **Chaque angle est décidé par nous**, dans la fiche de plan et le prompt (cadrage, axe, mouvement de caméra) : on ne laisse pas le modèle choisir les coupes.
+- La liste des moments (repère dans la chanson, parole, lieu, cadre, état) est soumise à Victor avant la première image : il garde la main sur le nombre de plans.
+- **Un rôle par partie** : couplets = l'histoire, en plans moyens ; refrain = l'émotion, en gros plan sur le visage ou en plan large ; pont = le creux, un insert d'objet ; fin = la reprise du plan d'ouverture, même cadre, héroïne transformée (rime : frame de départ pour ces deux plans, la seconde en éditant la première).
+- **Deux lumières** qui portent l'arc, fixées par couplet : froide et plate avant, chaude et dorée après.
+- Coupes sur les mots chantés qui ouvrent chaque plan (ancres de `prod.json`) ; plans plus courts quand le tempo monte.
+- Chaque hook et chaque plan de symptôme se comprend sans le son ; trois hooks = trois images vraiment différentes.
+
+### E3. Héroïne, casting, flacon
+
+- **États de l'héroïne** (avant, milieu, après) : trois planches tirées de la même image par retouche, donc le même visage, une tenue par état, validées côte à côte. Puis un tableau « quel état sur quel couplet ». Jamais deux états dans le même clip : chaque clip ne reçoit en référence que la planche de son état.
+- **Casting complet** : une planche validée par perso, secondaires compris (mari, amie, invités) ; 3 options d'abord pour l'héroïne et les persos principaux (étape 2 bis). Chaque prompt liste qui est dans le plan et ajoute `no one else enters the frame`.
+- **Flacon** : le flacon validé dans le style (étape 2) en référence sur chaque plan produit, avec une image « flacon en main » réussie quand elle existe. Règle d'objets écrite par plan : pipette sortie = flacon ouvert, une chose par main.
+
+### E4. Lieux : la caméra bouge, rien d'autre ne bouge
+
+- **Trois vues vides par lieu principal** (4 à 6 lieux par clip), méthode de l'annexe D2 point 1 ; une seule vue pour un lieu de passage. Elles sont passées en référence décor sur chaque plan du lieu.
+- **Un plan de placement par lieu** : chaque perso et chaque objet a une place fixe (qui est à quelle table, de quel côté, ce qui est posé où), notée par écrit et montrée sur un plan large de référence. Victor le valide une fois ; ce plan large est lui aussi passé en référence, et la place de chacun est écrite dans chaque prompt du lieu.
+- **La variété vient du cadre** : large, moyen, gros plan visage, insert d'objet, par-dessus l'épaule. On change d'angle et d'échelle souvent, sur la même mise en place ; jamais deux plans voisins au même cadrage.
+- **L'émotion vient des gros plans aux paroles fortes** : visage, regard, mains, objet qui raconte. Les plans larges situent.
+
+### E5. Références par plan (et frames quand elles sont retenues)
+
+- **Par défaut, références seules**, très complètes : planche du perso dans son état, vue vide du lieu, plan de placement, flacon, objets du plan. Tenue, place et objets en main écrits dans chaque prompt.
+- **Texte à l'écran** (écran de téléphone, page produit, pancarte, badge) : l'image exacte de l'écran ou de la page en référence, texte relu lettre à lettre, et le texte exact entre guillemets dans le prompt avec `text never changes, never morphs`. Si le texte se déforme : passer ce plan en frame de départ.
+- **Frame de départ** pour les plans retenus en 1c (rime, révélation, cadre exact) : un recadrage d'une vue vide + les persos ajoutés à leur place ; un changement de pose = une édition de la frame précédente (annexe D2 points 2 et 3).
+- **Moment clé avec une action** (transformation, flacon qu'on prend, objet qui tombe) : l'action est décrite du début à la fin dans le prompt, pour qu'elle se voie en entier ; frame de départ si elle a déjà raté une fois.
+- **Une fiche par plan** avant le premier clip : lieu et vue, qui est où, état, objets en main, ce qu'on doit ressentir, durée, références.
+
+### E6. Clips : un plan par clip, trois durées
+
+- Happy Wan 720p (`generate_audio: false`) anime **un seul plan par clip** (`one single continuous shot, no cuts`), clips **muets** (`No speech, no voice, no music`). La durée dépend de ce qui se passe :
+  - **courts, 3 à 5 s** : gros plans d'émotion, inserts, flacon, écrans avec texte, tout plan où l'état de l'héroïne compte. Une action, un geste ;
+  - **moyens, 6 à 10 s** : une action avec un début et une fin (elle va au miroir, elle ouvre la porte) ;
+  - **longs, 15 à 30 s** : seulement là où rien de précis ne doit se passer (refrain d'ambiance, marche, danse). Le modèle y gère la mise en scène : prompt découpé shot par shot avec timecodes repartant de 0 (`Shot 1 (0-4s): …`).
+- **Le jeu s'écrit en gestes**, pas en adjectifs : `she lowers her eyes, exhales, closes her hand around the ring`, jamais `she is sad`. Un geste par clip et un mouvement de caméra nommé (avancée lente sur l'émotion).
+- Plan avec texte : caméra quasi fixe, `text never changes, never morphs`.
+- Ordre de grandeur sur une chanson complète de 4 min : 30 à 35 clips (estimation), ≈ 260 s de clips ; à 2 crédits/s en Happy Wan 720p, ≈ 520 crédits (≈ 26 €), à annoncer dans le plan de prod.
+- Flacon en gros plan, ou décor qui dérive après deux relances : frame de départ (`start_image` seule), sinon MAGI-2 pour ce plan.
+
+### E7. Contrôles : corriger avant de montrer
+
+- Après chaque frame (s'il y en a) : fond comparé à la vue vide, place comparée au plan de placement, état comparé à la planche, flacon et étiquette, texte relu.
+- Après chaque clip : bande d'images lue en entier (état qui change, perso ou objet en trop, décor ou place qui change, texte déformé, image parasite). Les premières images d'un clip en mode références (décor vide, planche perso) sont coupées d'office : clé `head` de `prod.json`.
+- Les défauts repérés sont refaits avant la preview (seulement le clip fautif) et dits en une ligne ; ils ne sont pas listés à Victor pour qu'il les redemande.
+- `"film_weave": false` hors concept vintage.
+
 ### E8. Persos qui parlent ou chantent sur une chanson (au cas par cas)
 
 Proposé dans le plan de prod quand ça ajoute du charme au concept ; Victor tranche.
@@ -468,13 +618,81 @@ Proposé dans le plan de prod quand ça ajoute du charme au concept ; Victor tra
 
 ### 3.21 Annexe F (réaliste) : Muse 2, b-roll en Happy Wan
 
-Titre : « Annexe F — BRANCHE RÉALISTE : un humain réaliste qui parle, Muse 2 (b-roll en Happy Wan) ». Le texte complet est dans `oneshot_SKILL.md` ; les changements :
+Titre : « Annexe F — BRANCHE RÉALISTE : un humain réaliste qui parle, Muse 2 (b-roll en Happy Wan) ». Ce qui change, pour comprendre (le texte complet à mettre suit) :
 - Intro : passée en Muse 2 le 20/12/2026, b-roll et plans muets en Happy Wan 720p. Les sources [G] (documentation Google d'Omni) disparaissent.
 - F0 : point 1 ajoute la **vidéo mixte** (les phrases qui n'ont pas besoin de la bouche à l'image passent en voix off Flora, même voix que l'@Audio, sur des b-rolls Happy Wan). Point 3 = 3 propositions de voix (étape 2 ter), Anne garde sa voix validée. Point 4 = frame de départ ou références seules selon 1c (souvent inutile en UGC simple face caméra). Point 5 = clips Muse pour les répliques, b-roll Happy Wan 720p (`No speech, no music`).
 - F1 : titre « Références et frames : une vraie personne, pas une image de pub » ; le portrait validé en référence sur chaque clip.
 - F2, nouveau prompt type : bloc `[ASSET ROLES]` en tête (@Image1 frame ou personne, @Image2 la pièce, @Image3 le flacon, @Audio1 la voix) ; le bloc `VOICE:` en texte disparaît ; `LINE: [NOM], in the voice from @Audio1, says to the camera in everyday spoken French from France, the way a real person talks, exactly once, with no repeated words, finished before the [N]th second: "…"`. La voix vient de l'extrait validé, le prompt dirige le jeu.
 - F3 : le geste qui compte devient un insert court « avec frame de départ si besoin » (plus de frame de fin) ; supprimer « Il n'y a pas de seed ».
 - F4 : 720p natif, durées 4 à 30 s ; clip parlé = une réplique, 5 à 7 s, 20 mots au plus, au-delà couper en deux clips. Supprimer les durées Higgsfield d'Omni, le « français non évalué par Google », la consigne « rester en frame de départ ». Ajouter : vérifier à l'écoute l'accent (québécois avec Omni) et que le décor reste le même en références seules.
+
+Texte à mettre (remplace toute l'annexe F) :
+
+````markdown
+## Annexe F — BRANCHE RÉALISTE : un humain réaliste qui parle, Muse 2 (b-roll en Happy Wan)
+
+Ajoutée le 22/11/2026 (en Omni 1.2), passée en Muse 2 le 20/12/2026 ; b-roll et plans muets en Happy Wan 720p depuis le même jour. Elle s'applique dès qu'**une personne réaliste parle à l'écran** (UGC au téléphone, présentatrice, témoignage, expert, Anne), sans poser la question. Elle ne touche ni à la branche drama (annexe D) ni aux persos stylisés (annexe C). Objectif : on croit à une vraie personne filmée, par les gestes, les mains, la voix et la cohérence d'un clip à l'autre.
+
+Origine des règles : **[T]** guides de plateformes tierces (non vérifiés chez nous), **[N]** constaté sur nos prods (drama du 22/11, UGC VIP, vidéos d'Anne, souvent avec Omni : à reconfirmer avec Muse en étape 8).
+
+### F0. Le déroulé, dans cet ordre
+
+1. **Script découpé en répliques** : une phrase ou une idée par clip, 5 à 7 s (F4). Aucun plan où personne ne parle, sauf b-roll. **Vidéo mixte** (1b) : les phrases qui n'ont pas besoin de la bouche à l'image passent en voix off Flora (même voix que l'@Audio) sur des b-rolls Happy Wan, au lieu d'une vidéo parlée en arrière-plan + b-roll par-dessus.
+2. **La personne** : un portrait de référence validé (F1).
+3. **Voix** : 3 propositions (étape 2 ter) ; Victor choisit à l'oreille. Anne : sa voix validée de la bibliothèque.
+4. **Frame de départ ou références seules** (décision de 1c). Souvent inutile en UGC simple face caméra : portrait + décor en références suffisent. Frame de départ quand le cadre, l'objet en main ou le décor exact comptent. Victor valide les frames s'il y en a.
+5. **Clips** Muse pour les répliques (F2, F3), **b-roll en Happy Wan 720p** (mêmes références de la personne et du lieu, `No speech, no music`), **contrôles** (F5), puis montage et livraison (étapes 6 et 7).
+
+### F1. Références et frames : une vraie personne, pas une image de pub
+
+- `nano_banana_2` 2k. Décrire une photo prise au téléphone : `candid smartphone photo, natural window light, natural skin texture with pores and fine lines, no filter, no retouching, ordinary clothes, slightly imperfect framing`. Jamais « cinematic », « flawless », « studio beauty lighting ». [T][N]
+- Décor habité : objets du quotidien en arrière-plan, rien de neuf ni de trop rangé.
+- La personne fait son âge (règles casting de l'étape 2). Nouvelle personne inventée : 3 options d'abord (étape 2 bis). Personne réelle (Anne) : ses vraies photos en référence, ses lunettes noires, pas d'options.
+- **Mains** : `exactly two hands, five fingers each`. Soit entièrement dans le cadre, soit entièrement hors cadre, jamais coupées au bord. Au repos ou tenant **un seul** objet. Flacon : element validé, étiquette face caméra, à l'échelle d'une main. [N]
+- Même personne sur plusieurs plans : le portrait validé en référence sur chaque clip (ou chaque frame partie du portrait par édition), avec tenue, coiffure et bijoux écrits dans chaque prompt. Même lieu sous plusieurs angles : vues vides de l'annexe D2.
+- Incrustation sur un b-roll ou une page : la personne sur fond vert uni, éclairage égal (méthode UGC VIP du 16/10) ; Victor détoure.
+
+### F2. Le prompt vidéo (en anglais, réplique en français)
+
+```
+[ASSET ROLES] @Image1 [is the opening frame: the video opens exactly on it | defines NOM: preserve face, hair, glasses and clothing exactly]. @Image2 defines the room. @Image3 defines the product bottle (label facing the camera, fits in one hand). @Audio1 is NOM's voice.
+In a single continuous shot, no scene cuts.
+LOOK: Real phone footage filmed by an ordinary person, handheld with a slight natural shake, less polished, natural skin texture, no filter. Everything stays entirely natural.
+PERSON: [NOM], [âge], [tenue], [où elle est, ce qu'elle tient].
+ACTION: [un geste : quelle main, d'où il part, où il finit]. She blinks, breathes, tilts her head slightly; her eyes stay on the lens with one brief glance away.
+LINE: [NOM], in the voice from @Audio1, says to the camera in everyday spoken French from France, the way a real person talks, exactly once, with no repeated words, finished before the [N]th second: "…"
+AUDIO: Only this line is spoken. Quiet room tone of [lieu]. No music. No subtitles, no on-screen text, no captions.
+```
+
+- La voix vient de l'extrait validé (@Audio), le même dans tous les clips de la personne. Le prompt dirige le jeu, pas le timbre (pas d'étiquettes techniques de voix, annexe D1). [N]
+- L'audio est toujours décrit : sans consigne, le modèle choisit sa propre bande-son. Les exclusions s'écrivent en phrases courtes à la fin. [T]
+- Texte écrit comme on parle ; « Lynaé » pour la marque. [N]
+
+### F3. Gestes et mains
+
+- **Un geste par clip**, simple, décrit du début à la fin : `her right hand lifts the bottle to chest height and holds it still, label facing the camera; her left hand rests on her lap`. [N]
+- **Tenir et montrer plutôt que manipuler** : ouvrir le flacon, presser la pipette ou appliquer un produit donnent des mains ratées. Si le geste compte, le sortir du plan parlé et en faire un insert court, avec frame de départ si besoin. [T][N]
+- Sans objet : `subtle natural hand gestures while speaking`, puis `hands return to rest`. [T]
+- Pas d'action de contact entre deux personnes dans un plan parlé. [T]
+- Plan à risque (mains et flacon en gros plan) : deux prises, garder la meilleure. [T]
+
+### F4. Réglages et limites
+
+- **720p** natif (tarif Muse : voir « Les moteurs »). Durées : 4 à 30 s.
+- **Clip parlé : une réplique, 5 à 7 s.** Repère : 2,5 mots par seconde, 20 mots au plus ; au-delà, couper en deux clips. [T][N]
+- **Une seule bouche visible par clip.** Deux personnes : plans alternés, ou celui à qui on parle de dos en amorce (annexe D2, point 4). [T][N]
+- Français : l'accent québécois sortait souvent avec Omni ; avec la voix française en référence, vérifier quand même à l'écoute. [N]
+- Références seules : vérifier sur la première prod que le décor reste le même d'un clip à l'autre ; sinon frame de départ. [N]
+- Filtre de sécurité sur le prompt, l'image et la vidéo : reformuler, ne pas insister. [T][N]
+
+### F5. Contrôles, avant toute preview
+
+- **Mots** : transcription (`faster-whisper medium`), réplique exacte, dite une seule fois.
+- **Voix** : hauteur comparée entre les clips de la personne (`librosa.yin`). L'accent et le naturel se jugent à l'oreille, donc par Victor : le dire.
+- **Image** (bande de 4 images par seconde) : doigts en trop ou fondus, objet qui change, étiquette, bouche fermée avant et après la réplique, regard, arrière-plan stable, aucun texte ni sous-titre apparu.
+- **Son** : aucune musique, aucune seconde voix.
+- Refaire seulement le clip fautif et le dire en une ligne.
+````
 
 ### 3.22 Nouvelle annexe G (traduction intégrée)
 
