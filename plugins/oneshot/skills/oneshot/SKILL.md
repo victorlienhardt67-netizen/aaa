@@ -117,6 +117,7 @@ Puis le **type d'audio** : A. chanson (posée au montage, clips muets Happy Wan)
 **Vidéo mixte : une seule voix, définie au début.** Quand le narrateur de la voix off est aussi quelqu'un qu'on voit parler (Anne qui raconte puis parle face caméra, une héroïne qui commente sa journée puis lance une réplique), sa voix est choisie **une fois**, avant tout clip, par les 3 propositions Flora de l'étape 2 ter. Cette même voix sert alors deux fois :
 - la **voix off** est générée sur Flora avec ce même modèle et ce même `voice_id` / `voice_name` (mêmes réglages), posée au montage ;
 - les **moments parlés à l'écran** sont des clips Muse avec l'extrait validé en @Audio.
+- au montage, la voix off est générée d'une traite et chaque réplique s'y insère toute seule : plan listé dans `voice` en mode `insert` (annexe A), la voix off s'arrête le temps de la réplique et reprend après.
 Ainsi on reconnaît la même personne d'un bout à l'autre, et chaque plan prend le moteur qui lui va. **Plus de « double vidéo »** : avant, on tournait une vidéo de la personne qui parle en arrière-plan **plus** des b-rolls par-dessus. Désormais, le texte qui n'a pas besoin de la bouche à l'image passe en voix off sur des plans muets Happy Wan ; seuls les moments où voir la personne parler compte (accroche, émotion, témoignage face caméra) sont des clips Muse. Le découpage voix off / parlé à l'écran est proposé dans le plan de prod (1c), phrase par phrase.
 
 **Voix off : Flora uniquement, jamais le connecteur ElevenLabs.** Génération par `flora_create_generations` avec un modèle audio de Flora (`flora_list_models`, type `audio` ; vus le 20/12 : Eleven v4 `t2a-elevenlabs-v4-t2a`, ElevenLabs v3 `t2a-elevenlabs-tts-v3`, Multilingual v2 `t2a-elevenlabs-tts`, Gemini 3.1 Flash TTS `t2a-gemini-3-1-flash-tts` avec `language_code: fr-FR`). **La voix est choisie pour le concept** : qui raconte (âge, sexe), sur quel ton (confidence, récit, expert, énergie), pour quelle cible. « Ingrid » `FFXYdAYPzn8Tw8KiHZqg` n'est plus la voix par défaut : elle reste la voix validée d'Anne et d'une narratrice d'une cinquantaine d'années. La voix choisie est annoncée dans le plan de prod et générée sans attendre de validation ; quand elle n'a jamais servi, la première phrase est envoyée à Victor **en fichier joint** pendant que le reste se génère (Claude ne peut pas écouter ; Victor ne peut pas lire les liens Flora), et une voix validée est notée en étape 8 (concept → voix). Un `voice_id` inconnu de Flora est refusé : reprendre une voix validée ou une voix Gemini en `fr-FR`. Toujours ×1,15 à ×1,17, blancs coupés, français de France sans accent.
@@ -250,7 +251,7 @@ Vaut pour **tout perso qui parle à l'écran**, dans tous les types : persos sty
 ## ÉTAPE 7 — Montage final et livraison
 
 - Découpe : chaque version est coupée sur **ses** temps (ancres alignées mot à mot sur la transcription de sa piste). Jamais la timeline d'une autre version.
-- **Son des clips** : `montage.py` ne garde que la piste de la version (chanson ou voix off) et coupe le son des clips. Un plan où un perso parle dans une vidéo sur chanson ou voix off demande un mixage en plus (voix du clip + piste baissée pendant la réplique) : **pas encore dans `montage.py`**, à faire à la main au premier cas et à ajouter au script ensuite.
+- **Son des clips** : `montage.py` garde la piste de la version (chanson ou voix off) et coupe le son des clips, **sauf les plans listés dans `voice`** (annexe A) : là, la réplique du clip est gardée, à vitesse normale, calée à l'image près. Deux modes : `duck` (la chanson continue, baissée pendant la réplique, puis remonte en douceur ; défaut sur chanson) et `insert` (la voix off s'arrête le temps de la réplique et reprend juste après ; défaut sur voix off, c'est le cas des vidéos mixtes). Le texte de la réplique, s'il est donné, est sous-titré ; les paroles de la piste ne s'affichent pas pendant une réplique. Le script prévient si une réplique est coupée (`duck` sur un plan trop court : passer en `insert` ou rallonger le plan) ou si la dernière image d'un clip est tenue. Testé le 20/12 sur un montage d'essai : réplique calée à 0 image près, rendu sans `voice` identique à l'ancien. À vérifier à l'oreille sur la première vraie prod : niveau de la voix (`voice_gain`) et de la chanson baissée (`duck`).
 - Transitions : **coupes franches par défaut**. Quelques transitions adaptées au plan, seulement là où elles servent le dynamisme (changement de monde ou de lieu, révélation produit, plan final), pas trop : clé `trans` de `prod.json` (`{"V07a": "fadeblack"}`, noms `xfade` de ffmpeg, 0,26 s). **Plus d'iris rond** (retour de Victor : c'était pour un concept précis) ; la clé `iris` ne sert que s'il le redemande.
 - Grain / tremblement de pellicule léger sur les concepts vintage (`film_weave: true`).
 - Sous-titres (seulement quand Victor les demande ; sinon aucun texte incrusté) : texte du brief **mot pour mot**, calés mot à mot sur la piste de chaque version ; blanc contour noir ; cartouche du hook blanc sur fond noir en haut pendant le hook. **Cible 55 ans et plus → `"subs_xl": true`** (sous-titres 70 px et cartouche 58 px en 720p, blocs de 3 mots : validé par Victor le 16/11).
@@ -309,6 +310,7 @@ Consigner dans `references/learnings.md` : ce que Victor a fait refaire et pourq
 }
 ```
 - Ancre = les 2-4 premiers mots **chantés** qui ouvrent le plan (nombres en lettres). `@END:mot` = le plan commence à la fin de ce mot.
+- `voice` : plans où un perso parle à l'écran dans une vidéo sur chanson ou voix off : `{"V05": {"mode": "insert", "text": "Moi, j'ai essayé…"}}` (ou `{"V05": "duck"}`). `duck` : la piste continue, baissée à `duck` (0,22 par défaut) pendant le plan ; l'ancre du plan est le mot chanté où la réplique commence. `insert` : la piste est coupée à l'ancre du plan (souvent `@END:mot`) le temps de la réplique (fin de parole détectée dans le clip), puis reprend ; tout ce qui suit est décalé d'autant, sous-titres compris. `voice_gain` (1,0) : volume des répliques. Un plan `voice` n'est jamais accéléré ni ralenti. Vidéo 100 % parlée (drama, UGC) : pas de `montage.py`, montage bout à bout des clips (annexes D, F).
 - `fit` : clips gardés en entier (révélation), retimés sur la durée du plan. `speed` : clips d'impact accélérés.
 - `trans` : transition `xfade` à l'entrée du plan nommé (coupe franche partout ailleurs). `head` : secondes coupées au début d'un clip dont les premières images sont parasites (un nombre pour tous les clips, ou par id). `film_weave` : `true` seulement pour un concept vintage.
 - Clips nommés `clips/{id}.mp4`. Clip absent = carton gris dans la preview.
@@ -326,7 +328,7 @@ Usage :
   python3 montage.py prod.json hooks OUT.mp4         # preview des hooks à la suite (sans sous-titres)
   python3 montage.py prod.json build V OUT.mp4 [--subs] [--final]
   python3 montage.py prod.json deliver TITRE         # rendu final de toutes les versions + zip ≤ 380 Mio
-prod.json : voir le SKILL.md (versions, shots, trans, head, captions, textes, subs_xl)."""
+prod.json : voir le SKILL.md (versions, shots, trans, head, captions, textes, subs_xl, voice)."""
 import json, os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
@@ -345,6 +347,20 @@ def norm(w):
     w = NUM.get(re.sub(r"[^\w]", "", w), w)
     return re.sub(r"[^\w' -]", "", w)
 def song(v): return P["versions"][str(v)]["audio"]
+
+# Plans où le perso parle à l'écran (clé "voice") : on garde le son du clip, à vitesse normale.
+#   "duck"   : la chanson / voix off continue, baissée pendant la réplique (chanson : défaut)
+#   "insert" : la piste s'arrête le temps de la réplique et reprend après (voix off : défaut)
+VOICE = {k: (dict(v) if isinstance(v, dict) else {"mode": v}) for k, v in P.get("voice", {}).items()}
+DUCK = P.get("duck", 0.22); VGAIN = P.get("voice_gain", 1.0); FADE = 0.25
+def head_of(n): return HEAD.get(n, 0) if isinstance(HEAD, dict) else HEAD
+def speech_end(n):
+    """Fin de la parole dans le clip (secondes après le début utile), d'après silencedetect."""
+    c = f"{CLIPS}/{n}.mp4"; h = head_of(n); L = dur(c) - h
+    r = subprocess.run(["ffmpeg","-v","info","-ss",f"{h:.3f}","-i",c,"-vn","-af","silencedetect=n=-35dB:d=0.3","-f","null","-"],capture_output=True,text=True).stderr
+    st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r)]; en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r)]
+    if st and (len(st) > len(en) or en[-1] >= L - 0.1): return min(L, st[-1] + 0.35)   # silence jusqu'à la fin : la parole s'arrête là
+    return L
 
 def transcribe():
     import soundfile as sf
@@ -382,7 +398,24 @@ def find(W, anchor, i0):
     if bi is None or best < 0.55: raise SystemExit(f"ancre introuvable v?: « {anchor} » ({best:.2f}) — corriger l'ancre dans prod.json")
     return bi, W[bi][0]
 
-def timeline(v):
+def timeline(v): return plan(v)[0]
+def total(v): return plan(v)[2]
+_PLAN = {}
+def plan(v):
+    """Découpe + insertions : (timeline, [(t_piste, durée, plan)], durée totale)."""
+    v = str(v)
+    if v in _PLAN: return _PLAN[v]
+    tl0 = timeline0(v); sd = dur(song(v)); ins, shift, tl = [], 0.0, []
+    for n, s, e in tl0:
+        g = 0.0
+        if VOICE.get(n, {}).get("mode") == "insert" and os.path.exists(f"{CLIPS}/{n}.mp4"):
+            g = speech_end(n); ins.append((s, g, n))
+        tl.append((n, s + shift, e + shift + g)); shift += g
+    _PLAN[v] = (tl, ins, sd + shift); return _PLAN[v]
+def shifted(v, t):
+    return t + sum(g for t0, g, _ in plan(v)[1] if t >= t0 - 1e-3)
+
+def timeline0(v):
     W = words(v); sd = dur(song(v))
     shots = P["versions"][str(v)]["hook"] + P["body"]
     out, i = [], 0
@@ -425,6 +458,7 @@ def seg(name, d, outp):
         L = dur(c) - h; A = active_len(c)[0] - h; src = ["-i", c]
         if name in FIT:
             vf = f"setpts=PTS*{d/L:.4f}" if d / L >= 0.6 else f"trim=start={max(0,L-d-0.05):.3f},setpts=PTS-STARTPTS"
+        elif name in VOICE: vf = "null"   # réplique : jamais retimée (le son resterait décalé)
         elif name in SPEED: vf = f"setpts=PTS/{SPEED[name]}"
         elif d > A: vf = f"trim=end={A:.3f},setpts=PTS*{min(d/A, 1/0.75):.4f}"   # on ralentit la partie animée (max 0,75x)
         else: vf = "null"
@@ -435,8 +469,42 @@ def seg(name, d, outp):
 
 def maxrate():
     """Débit plafond pour que toutes les versions tiennent dans un zip de 380 Mio (limite d'envoi 400 Mio)."""
-    total = sum(dur(song(v)) for v in P["versions"])
+    total = sum(globals()["total"](v) for v in P["versions"])
     return min(3.9e6, 380 * 8 * 1048576 / total - 220e3)
+
+def main_audio(v, tl):
+    """Piste de la version : chanson / voix off, avec les insertions et les répliques des clips mélangées."""
+    v = str(v); _, ins, tot = plan(v)
+    vk = [(k, n, s, e) for k, (n, s, e) in enumerate(tl) if n in VOICE and os.path.exists(f"{CLIPS}/{n}.mp4")]
+    if not vk and not ins: return song(v)
+    out = f"{TMP}/audio_{v}.wav"; TR = P.get("trans", {}); iris = set(P.get("iris", []))
+    fmt = "aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo"
+    fc, cuts, a0 = [], [], 0.0
+    for t0, g, _ in ins: cuts.append((a0, t0, g)); a0 = t0
+    cuts.append((a0, None, 0))
+    parts = []
+    for i, (a, b, g) in enumerate(cuts):
+        fc.append(f"[0:a]{fmt},atrim=start={a:.3f}" + (f":end={b:.3f}" if b is not None else "") + f",asetpts=PTS-STARTPTS[p{i}]"); parts.append(f"[p{i}]")
+        if g: fc.append(f"aevalsrc=0|0:s=48000:d={g:.3f},{fmt}[z{i}]"); parts.append(f"[z{i}]")
+    fc.append(f"{''.join(parts)}concat=n={len(parts)}:v=0:a=1[m0]")
+    env = "0"
+    for k, n, s, e in vk:   # fenêtres de baisse (mode duck), avec rampes douces
+        if VOICE[n].get("mode") == "insert": continue   # la piste est déjà coupée pendant la réplique
+        a, b = s - FADE, e + FADE
+        env = f"max({env},clip((t-{a:.3f})/{FADE},0,1)*clip(({b:.3f}-t)/{FADE},0,1))"
+    fc.append(f"[m0]volume='1-{1-DUCK:.3f}*{env}':eval=frame[m]")
+    inputs, mix = [], ["[m]"]
+    for j, (k, n, s, e) in enumerate(vk):
+        nm = tl[k][0]; dd = 0 if k == 0 else (T if nm in TR or nm in iris else 1 / FPS)
+        st = max(0.0, s - dd / 2); L = e - st; h = head_of(n); se = speech_end(n)
+        if e - s > dur(f"{CLIPS}/{n}.mp4") - h + 0.3: print(f"  NOTE {n} : plan plus long que le clip, dernière image tenue {e-s-dur(f'{CLIPS}/{n}.mp4')+h:.1f}s", flush=True)
+        if se > e - s + 0.05: print(f"  ATTENTION {n} : réplique coupée ({se:.1f}s de parole pour {e-s:.1f}s de plan) — passer en insert ou rallonger le plan", flush=True)
+        inputs += ["-i", f"{CLIPS}/{n}.mp4"]
+        fc.append(f"[{j+1}:a]{fmt},atrim=start={h:.3f}:end={h+L:.3f},asetpts=PTS-STARTPTS,afade=t=out:st={max(0,L-0.08):.3f}:d=0.08,volume={VGAIN},adelay=delays={st*1000:.0f}:all=1[c{j}]")
+        mix.append(f"[c{j}]")
+    fc.append(f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,atrim=end={tot:.3f}[aout]")
+    sh(["ffmpeg","-v","error","-y","-i",song(v),*inputs,"-filter_complex",";".join(fc),"-map","[aout]","-c:a","pcm_s16le",out])
+    return out
 
 def build(v, out, names=None, ass=None, final=False, preview=False):
     t0 = time.time(); tl = timeline(v)
@@ -459,7 +527,8 @@ def build(v, out, names=None, ass=None, final=False, preview=False):
     if preview: post += ",scale=360:640"
     fc.append(f"[{last}]{post}[vout]" if len(tl) > 1 else f"[0:v]{post}[vout]")
     enc = ["-preset","veryfast","-crf","22","-maxrate",f"{maxrate():.0f}","-bufsize","8M"] if final else ["-preset","ultrafast","-crf","26"]
-    sh(["ffmpeg","-v","error","-y",*sum([["-i", f] for f in files], []),"-i",song(v),"-filter_complex",";".join(fc),
+    aud = main_audio(v, timeline(v))
+    sh(["ffmpeg","-v","error","-y",*sum([["-i", f] for f in files], []),"-i",aud,"-filter_complex",";".join(fc),
         "-map","[vout]","-map",f"{len(files)}:a","-t",f"{end:.3f}","-c:v","libx264",*enc,
         "-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-ar","48000","-ac","2","-movflags","+faststart",out])
     print(f"v{v} -> {os.path.basename(out)} {time.time()-t0:.0f}s {os.path.getsize(out)/1048576:.0f} Mio", flush=True)
@@ -489,11 +558,21 @@ def subs(v, out):
         mw, mc = (3, 17) if XL else (4, 22)
         if pe or ((len(cur) >= mw or len(s_) >= mc) and not (ne and len(cur) < mw + 1 and len(s_) < mc + 5)): ch.append(cur); cur = []
     if cur: ch.append(cur)
-    ts = lambda x: f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}"; sd = dur(song(v)); L = []
+    st = [shifted(v, x) for x in st]; en = [shifted(v, x) for x in en]
+    ts = lambda x: f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}"; sd = total(v); L = []
+    vw = [(n, s, e) for n, s, e in timeline(v) if n in VOICE and os.path.exists(f"{CLIPS}/{n}.mp4")]
     for c, g in enumerate(ch):
         s = st[g[0]]; nx = st[ch[c+1][0]] if c + 1 < len(ch) else sd; e = min(nx, en[g[-1]] + .7)
         if e - s < .35: e = min(nx, s + .35)
+        if any(a <= s < b for _, a, b in vw): continue          # pas de paroles de la piste sous une réplique
+        for _, a, b in vw:
+            if s < a < e: e = a
         L.append(f"Dialogue: 0,{ts(s)},{ts(e)},Sub,,0,0,0,,{' '.join(T_[j] for j in g)}")
+    for n, a, b in vw:   # sous-titres de la réplique (texte de "voice" : {"V05": {"text": "…"}})
+        tx = VOICE[n].get("text", "").split()
+        if not tx: continue
+        mw = 3 if XL else 4; blocks = [tx[i:i + mw] for i in range(0, len(tx), mw)]; sp = min(b - a, speech_end(n)); step = sp / len(blocks)
+        for i, bl in enumerate(blocks): L.append(f"Dialogue: 0,{ts(a + i*step)},{ts(a + (i+1)*step)},Sub,,0,0,0,,{' '.join(bl)}")
     hook_end = [t for t in timeline(v) if t[0] in dict(P['versions'][str(v)]['hook'])][-1][2]
     if P["versions"][str(v)].get("caption"): L.append(f"Dialogue: 1,{ts(0)},{ts(hook_end)},Cap,,0,0,0,,{P['versions'][str(v)]['caption']}")
     if XL:   # cible 55 ans et plus : validé par Victor le 16/11 (petits ouvriers)
@@ -701,7 +780,7 @@ Refusé par Victor : la maquette en diaporama avant les clips (elle rallonge tro
 
 Proposé dans le plan de prod quand ça ajoute du charme au concept ; Victor tranche.
 - Ces plans-là sont des **clips Muse** (le reste reste en Happy Wan), mêmes références que les plans muets du perso.
-- **Un perso dit une réplique** par-dessus la chanson : sa voix validée en @Audio (étape 2 ter). Au montage, la chanson est baissée pendant la réplique (mixage à la main tant que `montage.py` ne le fait pas, étape 7).
+- **Un perso dit une réplique** par-dessus la chanson : sa voix validée en @Audio (étape 2 ter). Au montage : plan listé dans `voice` en mode `duck`, la chanson est baissée pendant la réplique (annexe A, étape 7).
 - **Un perso chante une ligne de la chanson** : le passage exact de la piste (≤ 30 s) en @Audio, `[PERSO] sings along to @Audio1, lips perfectly in sync`. Seulement dans un hook, ou dans le body si ces paroles sont identiques dans toutes les versions. Non testé chez nous : faire un essai de 4 s au premier cas.
 
 ## Annexe F — BRANCHE RÉALISTE : un humain réaliste qui parle, Muse 2 (b-roll en Happy Wan)
@@ -791,7 +870,7 @@ Une voix native par langue et **par profil** (narratrice de 50 ans, femme de 30-
 | Ce qui est à l'écran | Ce qu'on fait par langue |
 |---|---|
 | Plans muets (Happy Wan) | **rien** : les mêmes clips dans toutes les langues |
-| Voix off, chanson | nouvelle piste (G1) ; `prod_{LANG}.json` = copie de `prod.json` avec `lang` (`it`, `en`, `es`, `de`), `numbers: {}`, pistes, ancres, `hook_text`, `body_text` et `caption` traduits ; mêmes ids de plans, même dossier `clips`. `montage.py` recale chaque plan sur les mots de la nouvelle piste |
+| Voix off, chanson | nouvelle piste (G1) ; `prod_{LANG}.json` = copie de `prod.json` avec `lang` (`it`, `en`, `es`, `de`), `numbers: {}`, pistes, ancres, `hook_text`, `body_text`, `caption` et textes de `voice` traduits ; mêmes ids de plans. `montage.py` recale chaque plan sur les mots de la nouvelle piste. Répliques à l'écran dans ces vidéos : `"clips": "clips_{LANG}"`, un dossier avec les mêmes clips muets (liens) et les clips parlés doublés par HeyGen sous le même nom |
 | Plans parlés (Muse) | HeyGen, une réplique par job, les 4 langues dans un seul `create_video_translation_batch` (skill `traduction`, 4 C/D/E). Le perso garde sa voix. Si le lip sync ne tient pas sur une réplique après une relance : refaire **cette réplique seule** en Muse, voix du perso dans la langue cible en @Audio (extrait Flora natif proche de sa voix FR) |
 | Texte clé à l'image (0 à 2) | Genjutsu Lite (skill `traduction`), jamais de plan refait |
 | Flacon | jamais modifié |
