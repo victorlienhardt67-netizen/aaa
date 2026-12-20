@@ -1,6 +1,6 @@
 ---
 name: "oneshot"
-description: "Prods oneshot Lynae : Muse Video 2 pour les plans où quelqu'un parle à l'écran, Happy Wan 720p pour tous les plans muets (chansons, visuels de voix off, inserts, b-roll). Pubs voix off + visuels (voix Flora), pubs et clips sur chanson, persos stylisés qui parlent, dramas à voix françaises, humains réalistes / UGC qui parlent. Une voix Flora par perso ou narrateur (3 propositions, une validée), reprise en voix off et en référence audio de Muse. Déclencher sur « one shot », « oneshot », « drama », « clip musique », « réaliste », « UGC » ou un brief de concept vidéo."
+description: "Prods oneshot Lynae : Muse Video 2 pour les plans où quelqu'un parle à l'écran, Happy Wan 720p pour tous les plans muets (chansons, visuels de voix off, inserts, b-roll). Pubs voix off + visuels (voix Flora), pubs et clips sur chanson, persos stylisés qui parlent, dramas à voix françaises, humains réalistes / UGC qui parlent. Une voix Flora par perso ou narrateur (3 propositions, une validée), reprise en voix off et en référence audio de Muse. Au début, question « FR seul ou FR + 4 langues (IT, EN UK, ES, DE) » : si 4 langues, traduction préparée pendant la prod FR et livrée dans la foulée (annexe G). Déclencher sur « one shot », « oneshot », « drama », « clip musique », « réaliste », « UGC » ou un brief de concept vidéo."
 ---
 
 # Oneshot — pubs narratives Muse 2 + Happy Wan, en une heure
@@ -89,6 +89,7 @@ Whisper n'est **pas** un goulot : ~30 s par chanson de 2 min 40 (modèle `small`
 - **Le moteur ne se demande plus** : Muse 2 pour chaque plan où quelqu'un parle à l'écran, Happy Wan 720p pour tous les autres (voir plus haut).
 - **Si le brief ressemble à un drama** (une fiction où des personnages se parlent à l'écran, sans voix off ni chanson) : le faire confirmer d'une question, « C'est un drama avec voix françaises, persos qui parlent ? ». Si oui, suivre la **BRANCHE DRAMA (annexe D)**.
 - **Si réaliste** (un humain réaliste qui parle à l'écran : UGC au téléphone, présentatrice, témoignage, expert, Anne) : pas de question, **BRANCHE RÉALISTE (annexe F)**. Incrustation sur un b-roll ou une page : la personne sur fond vert (méthode UGC VIP du 16/10). Aucun texte.
+- **Toujours, à chaque nouvelle vidéo : « Français seulement, ou français + les 4 langues (IT, EN UK, ES, DE) ? »** C'est cette réponse qui décide de la traduction : si c'est les 4 langues, **annexe G**, préparée pendant la prod FR et lancée sans autre question dès la validation FR. Dans la même salve, si c'est les 4 langues : les verbatims traduits sont-ils déjà prêts (sinon Claude traduit) ; pour une chanson, Victor fera-t-il les versions Suno des 4 langues pendant la prod FR.
 - Seulement si indécidable depuis le brief : le reste (2 questions de plus max, recommandation en premier).
 - Ne jamais redemander ce que le brief ou Victor a déjà dit.
 
@@ -132,7 +133,7 @@ Envoyer en 12 lignes max :
 - nombre de hooks, de plans body (ou de segments) et de clips, et de frames s'il y en a ;
 - coût estimé, moteur par moteur : secondes Muse × tarif du jour (1 crédit/s en promo, 2,75 annoncé ensuite) + secondes Happy Wan × 2 crédits/s, en crédits et en euros (≈ 0,05 €/crédit) ;
 - les 2-3 points à risque du concept (flacon dans le style, symptôme lisible sans le son, état du perso, texte à l'écran) et comment on les traite ;
-- ce que Victor recevra à la fin (previews, zip, noms), et la proposition de traduction (étape 9).
+- ce que Victor recevra à la fin (previews, zip, noms) ; si les 4 langues sont demandées : voix prévues par langue (annexe G2), qui fournit les textes traduits, coût des langues en €.
 
 Victor valide d'un mot ; s'il ne répond pas et qu'il a dit d'avancer, partir sur ce plan, **sauf le choix frame / références, qui attend toujours son avis**.
 
@@ -259,14 +260,16 @@ Vaut pour **tout perso qui parle à l'écran**, dans tous les types : persos sty
 - **Qualité (option A, choisie par Victor le 16/11)** : un seul zip, toujours ≤ 400 Mio. Le script calcule le débit maximum selon la durée totale des versions (CRF 22, plafond ≤ 3,9 Mb/s). Différence avec un rendu à 5,6 Mb/s invisible à l'œil (similarité 98,7 %). Si le zip dépasse quand même (versions très longues), le script le signale : envoyer en deux zips plutôt que baisser encore la qualité.
 - Toute incrustation (sous-titres, transitions) réencode forcément les clips Higgsfield. Pour les livraisons **sans** texte incrusté, livrer les clips Higgsfield d'origine, sans réencodage.
 - Le pont vers son PC est limité à 30 Mo par fichier : inutile pour les vidéos.
+- **Archive des sources, à chaque livraison (même en FR seul)** : dans le dossier de sortie qui survit au conteneur (`/mnt/user-data/outputs` s'il existe, sinon le dossier de travail versionné), un dossier `SOURCES_{TITRE}/` avec `prod.json`, `jobs.tsv` (id de chaque clip Higgsfield → plan, moteur), les pistes audio (chansons, voix off, extraits de voix validés), les `words_*.json`, les sous-titres, et une ligne par perso parlant (voix Flora, `media_id`). Quelques Mo : les clips se retéléchargent depuis Higgsfield par leur id. Une traduction faite des mois plus tard (winner) repart de là sans rien reconstruire.
 
 ## ÉTAPE 8 — Retour
 
 Consigner dans `references/learnings.md` : ce que Victor a fait refaire et pourquoi (une ligne par cause, avec la règle qui l'évite), chaque nouveau flacon stylisé validé (style → job id), **chaque voix validée** (concept → perso → voix, `media_id`), et ce qui se confirme ou tombe sur Muse et Happy Wan (frame de départ ou références, durées, défauts, perso identique ou non entre les deux moteurs).
 
-## ÉTAPE 9 — Proposer les versions traduites (ajouté le 20/12/2026)
+## ÉTAPE 9 — Les 4 langues (décidées en 1a)
 
-Une fois le zip FR livré et validé, **toujours proposer en une question** de lancer le skill `traduction` : versions italien, anglais UK, espagnol et allemand d'un coup, livrées en zip comme la version FR. Si Victor dit oui, enchaîner sans autre question en suivant le skill `traduction` (il reprend la prod FR validée : hooks + body, voix, sous-titres et textes du montage). Ne jamais lancer la traduction sans son oui.
+- **4 langues demandées en 1a** : dès que Victor valide la version FR, lancer l'annexe G sans autre question. Tout ce qui pouvait l'être a été préparé pendant la prod FR (G1). Livrer les zips des langues au fur et à mesure.
+- **FR seulement** : ne rien lancer. Rappeler en une ligne, avec la livraison, que la vidéo peut être traduite plus tard (skill `traduction`, qui repartira de l'archive `SOURCES_{TITRE}/`).
 
 ## Pièges connus
 
@@ -562,7 +565,7 @@ Validée par Victor le 22/11/2026 sur un drama 3D de 22 s à trois persos (Hél�
 4. **Décor** : trois vues vides par lieu (D2). Victor valide une fois.
 5. **Frames** (si retenues en 1c) : une par plan, sur les moments clés (D2). Contrôles, puis planche numérotée. Victor valide, sauf s'il a demandé la preview directement. En références seules : la fiche de plan (D3) et les vues vides en @Image suffisent.
 6. **Clips** : Muse pour les répliques (D4), Happy Wan 720p pour les plans muets (inserts d'objet, réactions sans parole, plans d'ambiance), mêmes références ; puis contrôles (D3) ; refaire seulement les clips fautifs et le dire.
-7. **Livraison** : preview montée bout à bout dans le chat (voix égalisées, coupes sur la parole) + un zip des clips Higgsfield d'origine numérotés dans l'ordre, non recompressés, sans aucun texte incrusté. Dire quel fichier est quoi. Puis proposer la traduction (étape 9).
+7. **Livraison** : preview montée bout à bout dans le chat (voix égalisées, coupes sur la parole) + un zip des clips Higgsfield d'origine numérotés dans l'ordre, non recompressés, sans aucun texte incrusté. Dire quel fichier est quoi. Puis les 4 langues si elles ont été demandées en 1a (étape 9).
 
 ### D1. Voix : émotionnelles et naturelles, à chaque fois
 
@@ -764,6 +767,43 @@ AUDIO: Only this line is spoken. Quiet room tone of [lieu]. No music. No subtitl
 - **Image** (bande de 4 images par seconde) : doigts en trop ou fondus, objet qui change, étiquette, bouche fermée avant et après la réplique, regard, arrière-plan stable, aucun texte ni sous-titre apparu.
 - **Son** : aucune musique, aucune seconde voix.
 - Refaire seulement le clip fautif et le dire en une ligne.
+
+## Annexe G — Traduction intégrée : FR + 4 langues (IT, EN UK, ES, DE)
+
+Ajoutée le 20/12/2026, pour les **nouvelles** vidéos oneshot, quand Victor répond « les 4 langues » en 1a. Les winners déjà produits se traduisent avec le skill `traduction`, qui reprend le process de leur création. Pour la technique détaillée (carte de parole, HeyGen une réplique par job, Genjutsu Lite et son recalage, sous-titres ≤ 640 px, 7 contrôles, arborescence, récap en €), **suivre le skill `traduction`** : cette annexe dit seulement ce qui change quand la traduction est intégrée à la prod. Règle 80/20 du skill `traduction` : rien n'est refait qui n'est pas vraiment nécessaire.
+
+Objectif : les 4 langues livrées **≈ 15 min par langue après la validation FR** (moins pour une vidéo en voix off), parce que tout le reste est fait pendant la prod FR.
+
+### G1. Pendant la prod FR (rien n'attend la validation)
+
+1. **Textes** : verbatims IT, EN, ES, DE de Victor ou Raph, repris mot pour mot. S'ils manquent : Claude traduit (naturel, publicitaire, langue du marché), avec la rétro-traduction FR dans le plan de prod ; Victor peut corriger d'un mot. Les ancres de `prod.json` sont écrites **dans chaque langue** à ce moment-là.
+2. **Voix off** (types voix off et vidéo mixte) : les 4 voix off sont générées sur Flora **pendant la file vidéo FR**, avec les voix de la bibliothèque G2. Quelques centimes : si le texte FR change à la validation, on les refait. Puis `montage.py prod_{LANG}.json transcribe` en arrière-plan.
+3. **Chanson** : les versions Suno de chaque langue viennent de Victor. Les transcrire dès qu'elles arrivent. Une langue sans chanson n'est pas produite : le dire, sans bloquer les autres.
+4. **Plans parlés (Muse)** : rien à faire avant la validation FR, sauf préparer la carte de parole (skill `traduction`, 2b) à partir des clips Muse, qui sont déjà propres (pas de sous-titres, pas de musique).
+5. **Textes à l'image** : à la planche des frames et à la QA des clips, noter les 0 à 2 éléments français vraiment clés (skill `traduction`, 2c). Ne pas changer la prod FR pour faciliter la traduction (règle de Victor) : ils seront corrigés en Genjutsu Lite.
+
+### G2. Bibliothèque des voix par langue
+
+Une voix native par langue et **par profil** (narratrice de 50 ans, femme de 30-40 ans, homme mûr, voix énergique…), choisie une fois puis réutilisée, notée dans `references/learnings.md` (langue → profil → modèle Flora, `voice_id` ou `voice_name`). Première fois pour un profil : 3 propositions envoyées à Victor en fichiers joints, comme à l'étape 2 ter. Point de départ : IT femme pub = Aida `QttbagfgqUCm9K0VgUyT`. Les persos qui parlent à l'écran gardent **leur** voix grâce à HeyGen (G3), donc pas de bibliothèque pour eux.
+
+### G3. Après la validation FR, par type de plan
+
+| Ce qui est à l'écran | Ce qu'on fait par langue |
+|---|---|
+| Plans muets (Happy Wan) | **rien** : les mêmes clips dans toutes les langues |
+| Voix off, chanson | nouvelle piste (G1) ; `prod_{LANG}.json` = copie de `prod.json` avec `lang` (`it`, `en`, `es`, `de`), `numbers: {}`, pistes, ancres, `hook_text`, `body_text` et `caption` traduits ; mêmes ids de plans, même dossier `clips`. `montage.py` recale chaque plan sur les mots de la nouvelle piste |
+| Plans parlés (Muse) | HeyGen, une réplique par job, les 4 langues dans un seul `create_video_translation_batch` (skill `traduction`, 4 C/D/E). Le perso garde sa voix. Si le lip sync ne tient pas sur une réplique après une relance : refaire **cette réplique seule** en Muse, voix du perso dans la langue cible en @Audio (extrait Flora natif proche de sa voix FR) |
+| Texte clé à l'image (0 à 2) | Genjutsu Lite (skill `traduction`), jamais de plan refait |
+| Flacon | jamais modifié |
+
+Sous-titres, cartons, badges et CTA : toujours traduits, calés sur la nouvelle voix (`subs_xl` comme le FR ; allemand : blocs plus courts, aucun bloc au-delà de 640 px).
+
+### G4. Rendu, contrôles, livraison
+
+- Chaque langue est montée, contrôlée et rendue **dès qu'elle est prête**, sans attendre les autres ; une seule langue rend à la fois (2 cœurs), les autres se préparent pendant ce temps.
+- Même format que la livraison FR, suffixe de langue : `montage.py prod_IT.json deliver "{TITRE}_IT"` → `HOOK_{n}_{TITRE}_IT.mp4`, un zip par langue (≤ 400 Mio chacun).
+- Contrôles du skill `traduction` (étape 6) : texte mot pour mot, synchro, voix, lip sync, aucun mot français oublié dans les sous-titres et textes du montage.
+- Récap final : durée réelle par langue et coût en € par langue (Flora, HeyGen, Higgsfield), points à écouter (voix d'un nouveau profil, rétro-traductions).
 
 ## Fichiers
 
