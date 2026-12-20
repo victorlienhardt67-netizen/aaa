@@ -95,4 +95,4 @@ Une version **sans `audio`** : les clips s'enchaînent, chacun recoupé sur sa p
 
 ## Archive des sources (à chaque livraison)
 
-`SOURCES_{TITRE}/` dans le dossier de sortie qui survit au conteneur (`/mnt/user-data/outputs` s'il existe, sinon `options.livraison`, sinon le dossier de travail) : `manifeste.json`, `prod*.json`, `jobs.tsv` (job Higgsfield → plan, moteur, prise, verdict), pistes audio, extraits de voix retenus, `words_*.json`, `budget.json`, planches de contrôle. Quelques Mo : les clips se retéléchargent depuis Higgsfield par leur id. Une traduction ou de nouveaux hooks faits des mois plus tard repartent de là.
+`SOURCES_{TITRE}/` dans le dossier de sortie qui survit au conteneur (`/mnt/user-data/outputs` s'il existe, sinon `options.livraison`, sinon le dossier de travail) : `manifeste.json`, `prod*.json`, `jobs.tsv` (job Higgsfield → plan, moteur, prise, verdict), pistes audio, extraits de voix retenus, `words_*.json`, `couts.json`, planches de contrôle. Quelques Mo : les clips se retéléchargent depuis Higgsfield par leur id. Une traduction ou de nouveaux hooks faits des mois plus tard repartent de là.

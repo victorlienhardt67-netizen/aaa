@@ -26,7 +26,7 @@ Kling 3/4, Gemini Omni 1.2 et Seedance ne servent plus aux nouvelles prods. Ils 
 - **Pas de `start_image`.** Frame de départ = `@Image1` + `The video opens exactly on @Image1`.
 - **Voix copiée depuis un extrait** : `in the voice from @Audio1 (same timbre, age and warmth)`. Muse lit les 30 premières secondes ; 12 à 15 s suffisent. Toujours écrire la réplique : sans texte, le perso peut répéter les mots de l'extrait.
 - Autres modes : `video_edit` (modifier un clip existant, une seule vidéo en référence) et `video_extend` (prolonger) : **non testés chez nous**, seulement en dernier recours (références/qa.md, échelle de reprises).
-- **Prix : 1 crédit/s pendant la promo** (vérifié le 20/12, annoncée jusqu'au 22/12) ; **2,75 crédits/s annoncés ensuite** (≈ 0,14 €/s), à vérifier par `estimate_video_cost` après le 22/12 (`budget.py` passe seul à 2,75 après cette date ; corriger avec `--tarif muse=…` si le prix réel diffère).
+- **Prix : 1 crédit/s pendant la promo** (vérifié le 20/12, annoncée jusqu'au 22/12) ; **2,75 crédits/s annoncés ensuite** (≈ 0,14 €/s), à vérifier par `estimate_video_cost` après le 22/12 (`couts.py` passe seul à 2,75 après cette date ; corriger avec `--tarif muse=…` si le prix réel diffère).
 - Rendu : ~2 min pour 8 s, ~3 min pour 10 s.
 - Débit de parole : **≈ 2,5 mots/s, 20 mots au plus par clip** ; au-delà, deux clips.
 
@@ -60,7 +60,7 @@ Kling 3/4, Gemini Omni 1.2 et Seedance ne servent plus aux nouvelles prods. Ils 
   - Multilingual v2 `t2a-elevenlabs-tts` ;
   - **Gemini 3.1 Flash TTS** `t2a-gemini-3-1-flash-tts`, `language_code: fr-FR` (voix F : Gacrux, Sulafat, Kore, Aoede, Leda ; H : Charon, Algieba, Iapetus, Orus) ; mêmes voix dans les autres langues avec le bon `language_code`.
 - Un `voice_id` inconnu de Flora est refusé : reprendre une voix de la bibliothèque (references/marque-lynae.md) ou une voix Gemini.
-- Prix ≈ 0,12 $ par génération (v3). Le coût réel est dans `charged_cost` (en $) : le reporter dans `budget.py ajoute flora_usd=…`.
+- Prix ≈ 0,12 $ par génération (v3). Le coût réel est dans `charged_cost` (en $) : le reporter dans `couts.py ajoute flora_usd=…`.
 - Télécharger les audios depuis `media.flora.ai` ; pour Higgsfield : `media_import_url` (url Flora) → `media_id`.
 - Voix off : **×1,15 à ×1,17** (`atempo`), blancs de plus de 0,35 s raccourcis, jamais un mot coupé. Découper le texte en morceaux de 450 caractères au plus, coupés aux fins de phrase.
 
@@ -100,4 +100,4 @@ Presets Higgsfield proposés à la place du prompt : refuser (`declined_preset_i
 | Drama 30 s (≈ 40 s Muse + 15 s muets) | 40 à 110 + 30 crédits | ≈ 30 → 60 crédits | ≈ 7 à 10 € + reprises |
 | 4 langues | — | — | voix off : < 1 € ; répliques HeyGen : ≈ 0,5 € par langue ; Genjutsu : ≈ 0,6 € par élément |
 
-Le plafond de 40 € couvre la plupart des prods. Une chanson complète de 4 min (≈ 30 clips, 260 s) le frôle : durées au plus juste, une seule prise par plan sans risque.
+Ordres de grandeur avant les premiers vrais tests : une chanson complète de 4 min (≈ 30 clips, 260 s) dépasse vite 40 €. Aucune limite n'est appliquée ; le coût réel de chaque prod est relevé (`couts.py etat`) pour corriger ces chiffres.

@@ -1,6 +1,6 @@
 # Workflow Victor
 
-Fabrique une pub vidéo Lynaé de bout en bout, sans intervention, à partir d'un brief : plan de prod, casting, voix, clips, contrôle de chaque clip, montage, puis les versions italienne, anglaise (UK), espagnole et allemande. Budget de 40 € par vidéo, traductions et reprises comprises : le skill s'arrête avant de dépasser.
+Fabrique une pub vidéo Lynaé de bout en bout, sans intervention, à partir d'un brief : plan de prod, casting, voix, clips, contrôle de chaque clip, montage, puis les versions italienne, anglaise (UK), espagnole et allemande. Pas de limite de budget : le skill chiffre la prod avant de lancer et donne le coût réel en euros à la fin.
 
 ## Ce qu'il faut avant de l'utiliser
 

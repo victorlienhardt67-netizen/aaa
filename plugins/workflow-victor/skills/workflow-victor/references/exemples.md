@@ -70,7 +70,7 @@ Exemple de style : le clip pâte à modeler du mois dernier.
 ```json
 {"mode": "hooks", "reprise": {"projet": "WV-PETITS-OUVRIERS"},
  "script": {"hooks": [{"id": 6, "texte": "…", "audio": "https://…/V6.mp3"}, {"id": 7, "texte": "…", "audio": "https://…/V7.mp3"}]},
- "langues": ["fr", "it"], "options": {"budget_eur": 15}}
+ "langues": ["fr", "it"]}
 ```
 → seuls les plans des hooks 6 et 7 sont produits, avec les persos, le flacon, les décors et la bible de la prod d'origine ; versions 6 et 7 = nouveau hook + body d'origine, en FR et IT.
 

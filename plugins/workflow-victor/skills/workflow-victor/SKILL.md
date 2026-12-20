@@ -1,6 +1,6 @@
 ---
 name: workflow-victor
-description: "Workflow Victor : fabrique une pub vidéo Lynaé de bout en bout, en autonomie, à partir d'un brief (script, hooks, chansons, persos, exemples ou rien). Muse Video 2 pour les plans parlés, Happy Wan 720p pour les plans muets, voix Flora, casting et voix choisis seul sur mesures, contrôle de chaque clip, montage, FR + IT, EN UK, ES, DE, 40 € max par vidéo. Modes : complet, nouveaux hooks d'un winner, traduction, variante, plan. Fait pour être appelé par un humain ou par une autre IA."
+description: "Workflow Victor : fabrique une pub vidéo Lynaé de bout en bout, en autonomie, à partir d'un brief (script, hooks, chansons, persos, exemples ou rien). Muse Video 2 pour les plans parlés, Happy Wan 720p pour les plans muets, voix Flora, casting et voix choisis seul sur mesures, contrôle de chaque clip, montage, FR + IT, EN UK, ES, DE, suivi du coût de chaque vidéo. Modes : complet, nouveaux hooks d'un winner, traduction, variante, plan. Fait pour être appelé par un humain ou par une autre IA."
 ---
 
 # Workflow Victor : brief → vidéo FR + 4 langues, sans intervention
@@ -15,7 +15,7 @@ Vaut pour la marque **Lynaé** (references/marque-lynae.md). Mis à jour le 20/1
 2. **Modes** : `complet` (défaut), `hooks` (nouveaux hooks d'une prod existante, mêmes persos), `traduction`, `variante`, `plan` (chiffrage seul).
 3. **Sortie** : vidéos 9:16 720p par version et par langue, zips, `SOURCES_{TITRE}/manifeste.json` (toute la mémoire de la prod), copie du manifeste dans le Brief du projet Higgsfield `WV-{CODE}`.
 4. **Dernière ligne de réponse, toujours** : `STATUT: OK|À VÉRIFIER|EN ATTENTE|BLOQUÉ|ÉCHEC — raison — coût € — fichiers` (references/contrat.md § 3c).
-5. **Budget** : 40 € par vidéo par défaut (`options.budget_eur`), langues et reprises comprises. Le skill s'arrête avant de dépasser (`BLOQUÉ`).
+5. **Coûts** : aucune limite de budget. Le skill chiffre la prod avant de lancer, suit chaque dépense et donne le coût réel en € par poste à la fin (langues et reprises comprises).
 6. **Humain dans la boucle (facultatif)** : `options.arret_apres` = `plan`, `casting` ou `preview` → `EN ATTENTE` ; on relance avec `reprise` et des corrections en texte libre.
 7. **Contexte** : le champ `contexte` du brief (notes, lien vers la mémoire du pipeline) prime sur la mémoire du skill.
 8. Le skill n'écrit pas le texte publicitaire à partir de rien, ne compose pas de chanson, ne publie rien.
@@ -37,7 +37,7 @@ Vaut pour la marque **Lynaé** (references/marque-lynae.md). Mis à jour le 20/1
 | references/qa.md | étapes 3 à 7 : contrôle des images et des clips, échelle de reprises |
 | references/montage.md | étapes 5 à 8 : `prod.json`, montage, livraison, archive |
 | references/traduction.md | étapes 5 et 9 : les 4 langues |
-| scripts/budget.py | tout au long : estimation, garde-fou, dépenses |
+| scripts/couts.py | tout au long : estimation, suivi des dépenses, coût final |
 | scripts/planche.py | contrôle visuel (bandes de clips, options de casting, grilles) |
 | scripts/voix.py | choix des voix sur mesures, voix d'un perso d'un clip à l'autre |
 | scripts/montage.py | transcription, découpe, contrôle des clips, previews, rendu, zips |
@@ -66,7 +66,7 @@ Durée visée : 1 h à 1 h 30 pour une prod complète FR, + ≈ 15 min par langu
 2. Lire references/marque-lynae.md, references/journal.md, le champ `contexte` du brief, et `get_memory` (Higgsfield, une fois).
 3. **Mode `hooks`, `traduction`, `variante` ou reprise** : charger le manifeste (`reprise.manifeste`, sinon `get_project_brief` du projet `reprise.projet`). Winner fait avant ce skill : reconstruire le manifeste depuis le projet Higgsfield (references/contrat.md § 4). Ne rien refaire de ce que `etat.fait` contient.
 4. Projet Higgsfield : `list_workspaces` (workspace Lynaé), `create_project` nommé `WV-{CODE}` (sauf reprise), `folder_id` sur **toutes** les générations.
-5. Dossier de prod : `prod/` avec `clips/`, `qa/`, `extraits/`, `exemples/` ; copier les scripts ; `python3 budget.py init --plafond {budget_eur}` ; relever le solde (`balance`) → `budget.py solde higgsfield X`.
+5. Dossier de prod : `prod/` avec `clips/`, `qa/`, `extraits/`, `exemples/` ; copier les scripts ; `python3 couts.py init` ; relever le solde (`balance`) → `couts.py solde higgsfield X`.
 6. Écrire le premier `manifeste.json` (`etat.etape = "contexte"`).
 
 ### Étape 1 — Fiche de style
@@ -78,8 +78,7 @@ references/exemples.md : avec exemples, les analyser (planches, coupes, transcri
 1. **Type et format** (references/types.md § 1-2) → `decisions`.
 2. **Découpage** en plans et **fiche par plan** (types.md § 3) : moteur, références, voix, ancre, frame oui / non (types.md § 5), plans à risque.
 3. Vidéo mixte ou réaliste : phrase par phrase, ce qui est dit à l'écran (Muse) et ce qui passe en voix off de la même voix sur des plans muets.
-4. **Chiffrer** : `python3 budget.py estime muse=… happy_wan=… image=… flora=… heygen=… genjutsu=…` (secondes de clips, avec `prises_risque` sur les plans à risque, langues comprises).
-   - Code 3 (dépassement) : réduire dans cet ordre (durées au plus juste ; une seule prise sur les plans à risque ; références seules au lieu de frames ; clips longs d'ambiance plus courts ; langues sans piste retirées) et rechiffrer. Toujours au-dessus : `STATUT: BLOQUÉ — budget estimé X € > plafond`.
+4. **Chiffrer** : `python3 couts.py estime muse=… happy_wan=… image=… flora=… heygen=… genjutsu=…` (secondes de clips, avec `prises_risque` sur les plans à risque, langues comprises). L'estimation va dans le manifeste et le message de fin ; elle ne bloque jamais la prod.
 5. Mode `plan` ou `arret_apres: plan` : manifeste à jour, `STATUT: EN ATTENTE`.
 
 ### Étape 3 — Flacon, casting, lieux, voix (un seul lot, en parallèle)
@@ -99,13 +98,13 @@ references/casting-voix.md, gabarits de references/prompts.md § 1, contrôle de
 ### Étape 5 — Clips
 
 1. Prompts : prompts.md § 2 (muets) et § 3 (parlés), garde-fous du § 4 selon les risques du plan. Durée = plan + 1 s (min. 4 s Muse, 3 s Happy Wan).
-2. Lancer par lots de 12 (`generate_video_batch`), **Happy Wan d'abord**, deux prises d'emblée sur les plans à risque. Chaque job → `jobs.tsv` (job, plan, moteur, prise) et `budget.py ajoute`.
+2. Lancer par lots de 12 (`generate_video_batch`), **Happy Wan d'abord**, deux prises d'emblée sur les plans à risque. Chaque job → `jobs.tsv` (job, plan, moteur, prise) et `couts.py ajoute`.
 3. Récupérer chaque clip dès qu'il sort (`jobs_wait` ≤ 15 s en boucle, `curl` dans `clips/{id}.mp4`) et le contrôler aussitôt (étape 6) pendant que les autres tournent.
 4. **Pendant la file** : `prod.json` (references/montage.md), `montage.py prod.json transcribe` des pistes, voix off générées et traitées (casting-voix.md § 4), préparation des langues (references/traduction.md § 3).
 
 ### Étape 6 — Contrôle des clips et reprises
 
-references/qa.md § 3 à 5 : `montage.py qa`, `planche.py bandes` (lues en entier), mots des plans parlés, `voix.py clips --ref`, même perso entre Muse et Happy Wan. Verdict par prise. Avant chaque reprise : `budget.py peut …` (code 3 = on garde la meilleure prise et on la signale). Échelle : reprise A (consigne corrigée) → reprise B (changer de méthode) → reprise C (correction locale) → plafond (4 générations par plan muet, 5 par plan parlé).
+references/qa.md § 3 à 5 : `montage.py qa`, `planche.py bandes` (lues en entier), mots des plans parlés, `voix.py clips --ref`, même perso entre Muse et Happy Wan. Verdict par prise. Chaque reprise est notée dans `couts.py ajoute`. Échelle : reprise A (consigne corrigée) → reprise B (changer de méthode) → reprise C (correction locale) → plafond (4 générations par plan muet, 5 par plan parlé).
 
 ### Étape 7 — Montage et previews
 
@@ -121,7 +120,7 @@ Si `langues` en contient (par défaut les 4) : references/traduction.md. Une lan
 
 ### Fin
 
-Message court (references/contrat.md § 3c) : livrables, décisions prises seul qui comptent, points `a_verifier`, coût par poste (`budget.py etat`), puis la ligne `STATUT`.
+Message court (references/contrat.md § 3c) : livrables, décisions prises seul qui comptent, points `a_verifier`, coût réel par poste comparé à l'estimation (`couts.py etat`), puis la ligne `STATUT`.
 
 ## Décisions prises seul (là où un humain aurait été consulté)
 
@@ -133,13 +132,12 @@ Message court (references/contrat.md § 3c) : livrables, décisions prises seul 
 | Choix de voix | `voix.py choisir` ; une voix jamais entendue → `a_verifier` | `persos[].voix` |
 | Traductions sans verbatims | le skill traduit ; rétro-traduction FR | `hypotheses` |
 | Défaut qui résiste aux reprises | meilleure prise gardée | `a_verifier`, statut `À VÉRIFIER` |
-| Budget qui ne suffit plus | on s'arrête avant de dépenser | statut `BLOQUÉ` |
 | Outil en panne (Muse, Happy Wan) | Happy Wan → MAGI-2 ; Muse : attendre puis réessayer, sinon `ÉCHEC` (les plans parlés ne changent pas de moteur) | `decisions` |
 | Refus NSFW | reformuler (prompts.md § 5), puis changer la mise en scène | fiche du plan |
 
 ## Pièges connus
 
-- **Prix Muse** : promo à 1 crédit/s annoncée jusqu'au 22/12/2026, 2,75 annoncé ensuite. `budget.py` bascule seul ; vérifier une fois avec `estimate_video_cost` et le noter dans le journal.
+- **Prix Muse** : promo à 1 crédit/s annoncée jusqu'au 22/12/2026, 2,75 annoncé ensuite. `couts.py` bascule seul ; vérifier une fois avec `estimate_video_cost` et le noter dans le journal.
 - **Muse** n'a pas de `start_image` : frame passée en @Image1 avec `The video opens exactly on @Image1`. Toujours écrire la réplique, sinon le perso répète l'extrait de voix.
 - **Happy Wan** ajoute parfois de la musique : `No music` dans chaque prompt.
 - **Lynaé** se dit « li-na-É » : `The brand name Lynaé is pronounced "li-na-É".` dans chaque clip où le nom est dit.

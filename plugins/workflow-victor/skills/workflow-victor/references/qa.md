@@ -4,7 +4,7 @@ L'IA ne voit ni n'entend une vidéo : elle **lit des planches d'images** (`scrip
 
 Règle d'économie : on ne contrôle que **la partie du clip qui sera montée** (la durée du plan depuis le début utile, `head` déduit). Un défaut dans la seconde qui sera coupée n'est pas un défaut.
 
-Si l'IA qui exécute le skill ne peut pas lire d'images : `video_analysis_create` de Higgsfield (`mode: precision`, après `media_upload` du clip) avec la liste de contrôle ci-dessous en `prompt` ; c'est payant, à compter dans le budget (`higgsfield=…`).
+Si l'IA qui exécute le skill ne peut pas lire d'images : `video_analysis_create` de Higgsfield (`mode: precision`, après `media_upload` du clip) avec la liste de contrôle ci-dessous en `prompt` ; c'est payant, à noter dans les coûts (`couts.py ajoute higgsfield=…`).
 
 ## 1. Défauts, du plus fréquent au plus rare (57 prods analysées)
 
@@ -68,13 +68,13 @@ Lire l'image (ou la planche `planche.py grille` du lot). Tout doit être vrai, s
 | **Retenu** | aucun défaut dans la partie montée | noté dans `plans[].prises` |
 | **Retenu, corrigé au montage** | premières images parasites (`head`), fin figée hors de la fenêtre, plan un peu court (`fit`, ralenti ≤ 0,75×) | réglage dans `prod.json` |
 | **À refaire** | tout défaut bloquant : identité, flacon, texte, mains visibles, parole fausse, mauvais perso qui parle, figé dans la fenêtre, planche visible, action ratée quand elle est le sujet du plan, hook illisible sans le son | échelle de reprises (§ 5) |
-| **Accepté et signalé** | plafond de prises atteint ou budget épuisé, défaut mineur restant | meilleure prise gardée, ligne dans `a_verifier`, statut final `À VÉRIFIER` |
+| **Accepté et signalé** | plafond de prises atteint, défaut mineur restant | meilleure prise gardée, ligne dans `a_verifier`, statut final `À VÉRIFIER` |
 
 Les défauts corrigés ne sont pas racontés un par un : une ligne par plan refait dans le manifeste suffit.
 
 ## 5. Échelle de reprises
 
-Avant chaque reprise : `python3 budget.py peut happy_wan=6` (ou le poste du plan). Code 3 = plus de budget : on accepte et on signale.
+Chaque reprise lancée se note : `python3 couts.py ajoute happy_wan=6 --note "V04 reprise A"`.
 
 1. **Prise 1.** Une prise par plan ; **deux prises d'emblée** (`prises_risque`) sur les plans à risque : flacon en gros plan, texte à l'écran, révélation, concept clé d'un hook, action physique précise. Moins cher qu'une ronde de reprises.
 2. **Reprise A : même moteur, consigne corrigée.** Jamais le même prompt : on ajoute le garde-fou précis du défaut constaté (references/prompts.md, section 4), on raccourcit, on précise le timecode de l'action.

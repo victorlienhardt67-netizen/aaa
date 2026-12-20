@@ -39,7 +39,6 @@ Tout champ absent prend sa valeur par défaut. **Seul le texte est obligatoire**
   ],
   "reprise": {"projet": "WV-PETITS-OUVRIERS ou id de projet Higgsfield", "manifeste": "chemin ou url", "hooks": [6, 7]},
   "options": {
-    "budget_eur": 40,
     "sous_titres": true,
     "frames": "auto",
     "prises_risque": 2,
@@ -79,7 +78,7 @@ Tout champ absent prend sa valeur par défaut. **Seul le texte est obligatoire**
 {TITRE}_IT/ … _EN/ … _ES/ … _DE/  mêmes fichiers suffixés _IT, _EN…
 {TITRE}.zip, {TITRE}_IT.zip …     un zip par langue, ≤ 380 Mio chacun
 SOURCES_{TITRE}/                  manifeste.json, prod*.json, jobs.tsv, pistes, extraits de voix,
-                                  words_*.json, budget.json, planches de contrôle (quelques Mo)
+                                  words_*.json, couts.json, planches de contrôle (quelques Mo)
 ```
 
 Vidéos 9:16, 720p natif, 24 i/s. Une version par hook (le hook suivi du body). Format `simple` : `VIDEO_{TITRE}.mp4`.
@@ -114,7 +113,7 @@ La mémoire complète de la prod, écrite au fil de l'eau (après chaque étape)
   }],
   "audio": {"fr": {"1": {"piste": "…", "source": "suno"}}, "it": {}},
   "livrables": {"fr": {"zip": "…", "fichiers": ["…"]}},
-  "budget": {"plafond": 40, "estime": 31.2, "depense": 28.4, "par_poste": {}},
+  "couts": {"estime": 31.2, "depense": 28.4, "par_poste": {}},
   "a_verifier": ["Voix IT nouvelle : à écouter."],
   "journal": ["Leçon à retenir pour les prochaines prods."],
   "statut": "STATUT: OK — … — 28,40 € — 6 zips"
@@ -139,7 +138,7 @@ STATUT: OK|À VÉRIFIER|EN ATTENTE|BLOQUÉ|ÉCHEC — <raison courte> — <coût
 | `OK` | tout est livré, tous les contrôles passent | publier |
 | `À VÉRIFIER` | livré, avec des points listés (défaut accepté après le plafond de reprises, voix nouvelle, langue non produite, traduction faite par le skill) | un humain regarde les points listés |
 | `EN ATTENTE` | arrêt volontaire à un point de contrôle (`arret_apres`) | valider, puis relancer en reprise (§ 5) |
-| `BLOQUÉ` | arrêt avant de dépenser : budget estimé au-dessus du plafond, entrée indispensable manquante (piste d'une chanson), outil indisponible | fournir ce qui manque ou relever le budget, puis relancer en reprise |
+| `BLOQUÉ` | arrêt avant de dépenser : entrée indispensable manquante (script, piste d'une chanson), outil indisponible | fournir ce qui manque, puis relancer en reprise |
 | `ÉCHEC` | impossible de livrer (outil en panne, défaut qu'aucune reprise ne corrige sur un plan indispensable) | lire la raison |
 
 ## 4. Les modes
@@ -170,4 +169,4 @@ Numérotation des nouveaux hooks : celle du brief ; sinon, à la suite des hooks
 - Il n'écrit pas le concept ni le texte publicitaire à partir de rien (c'est le travail du copywriting) : sans script, il s'arrête en `BLOQUÉ`. En mode `variante` / `hooks`, il peut écrire un hook seulement si le brief le demande explicitement (« écris 3 nouveaux hooks sur ce body »).
 - Il ne compose pas de chanson : les pistes Suno viennent de l'appelant.
 - Il ne publie rien (Meta, TikTok) et ne modifie aucune prod existante.
-- Il ne dépasse jamais le budget : il s'arrête avant.
+- Il n'a pas de limite de budget : il chiffre la prod au départ et donne le coût réel à la fin.
