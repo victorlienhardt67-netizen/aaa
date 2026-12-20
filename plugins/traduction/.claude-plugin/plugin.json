@@ -1,4 +1,4 @@
 {
   "name": "traduction",
-  "description": "Traduire une vidéo Lynae FR validée (hooks + body) en italien, anglais UK, espagnol et allemand d'un seul coup, en mode 80/20 pour envoyer du volume : voix Flora/HeyGen, sous-titres et textes du montage traduits, seuls les éléments à l'écran vraiment clés (hooks) corrigés avec Genjutsu Lite, aucun plan refait sans nécessité, contrôles de synchro et récap en euros. Sert surtout aux winners déjà produits, traduits avec le process de leur création (mêmes moteurs) ; les nouvelles vidéos oneshot traduisent dans oneshot (annexe G)."
+  "description": "Traduire une vidéo Lynae FR validée (hooks + body) en italien, anglais UK, espagnol et allemand d'un coup, en 80/20 : voix Flora/HeyGen, sous-titres et textes du montage traduits, éléments clés corrigés en Genjutsu Lite, aucun plan refait sans nécessité, récap en euros. Pour les winners déjà produits, avec le process de leur création (mêmes moteurs) ; les nouvelles vidéos oneshot se traduisent dans oneshot."
 }
