@@ -15,4 +15,4 @@ Coller un brief (texte des hooks et du body, chansons jointes s'il y en a, perso
 - « arrête-toi après le plan / le casting / la preview » pour valider à une étape, puis relancer avec les corrections ;
 - « nouveaux hooks pour WV-… » pour refaire seulement des hooks d'une prod existante, avec les mêmes persos.
 
-Le skill répond par les fichiers livrés, les décisions qu'il a prises seul, les points à vérifier à l'oreille ou à l'œil, le coût en euros, et une dernière ligne `STATUT: …`. Le détail du format d'entrée et de sortie, pour brancher une autre IA, est dans `skills/workflow-victor/references/contrat.md`.
+Le skill répond par les fichiers livrés, les décisions qu'il a prises seul, les points à vérifier à l'oreille ou à l'œil, le coût en euros, et une dernière ligne `STATUT: …`. Le détail du format d'entrée et de sortie, pour brancher une autre IA, est dans `skills/autoprod/references/contrat.md`.
