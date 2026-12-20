@@ -65,7 +65,7 @@ Tout champ absent prend sa valeur par défaut. **Seul le texte est obligatoire**
 | `persos[].voix` | voix déjà validée | absente : 3 propositions, choix auto (`voix.py`) |
 | `exemples` | 0 à n exemples ; `prendre` parmi `style`, `rythme`, `casting`, `cadrage`, `ton`, `son`, `tout` | aucun : défauts par type + prod passée la plus proche (references/exemples.md) |
 | `options.sous_titres` | `true` : incrustés (taille XL, cible 52+) + `.srt` ; `false` : `.srt` seul | `true` |
-| `options.frames` | `auto`, `toujours`, `jamais` (frames de départ) | `auto` : règle du SKILL.md |
+| `options.frames` | `auto`, `toujours`, `jamais` (frames de départ) | `auto` : règle de references/types.md § 5 |
 | `options.prises_risque` | prises lancées d'emblée sur les plans à risque | 2 |
 | `options.arret_apres` | `null`, `plan`, `casting`, `preview` : point de contrôle humain (§ 5) | `null` (100 % autonome) |
 | `options.livraison` | dossier ou outil de dépôt des livrables | `/mnt/user-data/outputs` s'il existe, sinon le dossier de travail |
