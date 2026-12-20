@@ -1,0 +1,5 @@
+{
+  "name": "autoprod",
+  "version": "1.0.0",
+  "description": "Autoprod : fabrique une pub vidéo Lynaé de bout en bout, en autonomie, à partir d'un brief. Muse Video 2 pour les plans parlés, Happy Wan 720p pour les muets, voix Flora, casting et voix choisis seul sur mesures, contrôle de chaque clip, montage, FR + IT, EN UK, ES, DE, coût suivi. Déclencher seulement sur « autoprod » ou « /autoprod », ou quand une autre IA l'appelle ; une prod suivie avec Victor passe par oneshot."
+}
