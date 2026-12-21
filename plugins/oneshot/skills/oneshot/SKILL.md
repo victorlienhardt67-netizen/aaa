@@ -871,7 +871,7 @@ Une voix native par langue et **par profil** (narratrice de 50 ans, femme de 30-
 |---|---|
 | Plans muets (Happy Wan) | **rien** : les mêmes clips dans toutes les langues |
 | Voix off, chanson | nouvelle piste (G1) ; `prod_{LANG}.json` = copie de `prod.json` avec `lang` (`it`, `en`, `es`, `de`), `numbers: {}`, pistes, ancres, `hook_text`, `body_text`, `caption` et textes de `voice` traduits ; mêmes ids de plans. `montage.py` recale chaque plan sur les mots de la nouvelle piste. Répliques à l'écran dans ces vidéos : `"clips": "clips_{LANG}"`, un dossier avec les mêmes clips muets (liens) et les clips parlés doublés par HeyGen sous le même nom |
-| Plans parlés (Muse) | HeyGen, une réplique par job, les 4 langues dans un seul `create_video_translation_batch` (skill `traduction`, 4 C/D/E). Le perso garde sa voix. Si le lip sync ne tient pas sur une réplique après une relance : refaire **cette réplique seule** en Muse, voix du perso dans la langue cible en @Audio (extrait Flora natif proche de sa voix FR) |
+| Plans parlés (Muse) | HeyGen, un job par réplique et par langue (un SRT par job), envoyés ensemble en `create_video_translation_batch` (100 jobs max par batch) (skill `traduction`, 4 C/D/E). Le perso garde sa voix. Si le lip sync ne tient pas sur une réplique après une relance : refaire **cette réplique seule** en Muse, voix du perso dans la langue cible en @Audio (extrait Flora natif proche de sa voix FR) |
 | Texte clé à l'image (0 à 2) | Genjutsu Lite (skill `traduction`), jamais de plan refait |
 | Flacon | jamais modifié |
 
