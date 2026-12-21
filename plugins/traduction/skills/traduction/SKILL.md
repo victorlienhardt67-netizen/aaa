@@ -1,9 +1,11 @@
 ---
 name: "traduction"
-description: "Traduire une vidéo Lynae FR validée (hooks + body) en italien, anglais UK, espagnol et allemand d'un coup, en 80/20 : voix Flora/HeyGen, sous-titres et textes du montage traduits, éléments clés corrigés en Genjutsu Lite, aucun plan refait sans nécessité, récap en euros. Pour les winners déjà produits, avec le process de leur création (mêmes moteurs) ; les nouvelles vidéos oneshot se traduisent dans oneshot."
+description: "Traduire une vidéo Lynae FR validée (hooks + body) en IT, EN UK, ES et DE d'un coup, sans aucune question : voix Flora/HeyGen, sous-titres et textes du montage traduits, éléments clés en Genjutsu Lite, aucun plan refait sans nécessité, récap en €. Pour les winners déjà produits, avec le process de leur création. Déclencher sur « traduction », « /traduction », « traduis » ou « traduis-la ». Les nouvelles vidéos oneshot se traduisent dans oneshot."
 ---
 
 # /traduction — adaptation d'une vidéo Lynae FR vers une autre langue
+
+**Toujours en mode autonome** (mis à jour le 21/12/2026) : dès que « traduction » est tapé, le skill déroule tout jusqu'aux zips et au récap, **sans poser de question ni attendre de validation**, même pour une seule vidéo. Les règles du « Mode autonome » ci-dessous priment sur toute phrase du skill qui dirait « annoncer à Victor », « montrer à Victor » ou « signaler avant » : dans ces cas, on ne lance pas l'action risquée, on la note dans le récap et on continue.
 
 ## Langues cibles (mis à jour le 20/12/2026)
 
@@ -34,7 +36,7 @@ Le travail lourd n'est fait **qu'une fois** par vidéo, quelle que soit le nombr
 - **une seule fois** : récupération des sources propres, carte de parole (2b), audit des éléments clés (2c), découpe des répliques, upload des clips vers HeyGen, stem musique + SFX, structure du montage ;
 - **par langue** : script cible et budget de longueur (3), doublage HeyGen ou voix Flora, éléments clés de hook en Genjutsu (si besoin), sous-titres, cartons, badges et CTA, contrôles (6), zip.
 
-HeyGen : chaque job par réplique part avec **les 4 langues dans `outputLanguages`** (un `video_translation_id` par langue), tous dans le même `create_video_translation_batch`. Ne pas lancer 4 batchs séparés.
+HeyGen : le SRT est **propre à chaque langue**, et un job n'accepte qu'un seul SRT. Il y a donc **un job par réplique et par langue** (`outputLanguages` = la seule langue de son SRT), tous envoyés ensemble dans `create_video_translation_batch`. Ne jamais mettre les 4 langues dans un même job avec un SRT : les 4 langues recevraient le même script. Un batch accepte 100 jobs au plus : au-delà (ex. 30 répliques × 4 langues), découper en 2 ou 3 batchs lancés à la suite.
 
 Ordre : tout est lancé en parallèle. Une langue terminée est montée et contrôlée sans attendre les autres.
 
@@ -68,13 +70,13 @@ Message reçu : `/traduction lot` + `NOM_VIDEO` + `BRIEF_FR` + les 4 verbatims.
 5. **Finir par une seule ligne**, la dernière du message, que l'agent recopie dans le Sheet :
    `STATUT: OK|À VÉRIFIER|ÉCHEC — <raison courte> — <coût total en €> — <zips livrés>`
 
-## Mode autonome (lots de vidéos, lancement des winners)
+## Mode autonome (toujours actif)
 
-Quand le skill est lancé sur une liste de vidéos ou avec la mention « autonomie », il ne pose **aucune question** et ne s'arrête jamais :
+Que le skill soit lancé sur une vidéo, une liste de vidéos ou une ligne du Sheet, il ne pose **aucune question** et ne s'arrête jamais :
 - **Script cible absent** pour une langue : en mode lot (Sheet), ne pas produire cette langue et le noter. Hors Sheet, le traduire soi-même (naturel, publicitaire, langue du marché) et mettre la rétro-traduction FR dans le récap.
 - **Plan qui devrait être régénéré** : ne pas le régénérer, le noter dans le récap et continuer.
 - **Clip chanson** (type B) : il faut la chanson refaite dans Suno par Victor dans chaque langue. Mettre la vidéo de côté dans le récap et passer à la suivante.
-- **Voix off d'une langue jamais utilisée** : prendre la meilleure voix native trouvée, la noter dans le tableau des langues et dans le récap pour écoute, sans attendre.
+- **Voix off d'une langue sans voix fixée dans le tableau** : prendre la meilleure voix native trouvée et la noter dans le récap pour écoute, sans attendre. Le skill installé ne peut pas se modifier lui-même : c'est Victor qui la reporte ensuite dans le tableau, pour que toutes les vidéos gardent la même voix.
 - **Doute** (sources introuvables, conversation ambiguë) : choisir l'option la plus probable, la signaler dans le récap.
 - **Crédits** : vérifier les soldes HeyGen et Higgsfield avant chaque vidéo. S'il n'y a plus assez pour les 4 langues, s'arrêter et le dire (c'est le seul cas d'arrêt).
 
@@ -154,9 +156,9 @@ Le flacon et l'étiquette Lynae ne sont **jamais** modifiés : un packaging avec
 
 - Une réplique par fenêtre de parole FR, avec les mêmes bornes début/fin à ±0,1 s.
 - **Budget de longueur** : l'italien est environ 20 % plus long que le français. Si une réplique dépasse sa fenêtre de plus de 5 % à débit naturel, la resserrer *avant* la génération : on garde le sens, les mots-clés et les chiffres, on enlève les mots de remplissage. Ne jamais compter sur HeyGen pour accélérer.
-- Mots imposés : le texte fourni par Victor est repris mot pour mot. Si une réplique doit être resserrée, lui montrer la version courte.
+- **Mots imposés** : le texte fourni par Victor ou Raph est repris **mot pour mot, jamais resserré** (même règle qu'en mode lot). S'il déborde de sa fenêtre de plus de 15 %, on garde les mots et on rallonge le plan (règle 4bis), en le notant dans le récap. Le resserrage à 5 % ci-dessus ne vaut que pour les scripts traduits par Claude.
 - **Budget de longueur par langue** (tableau des langues) : l'allemand et l'espagnol débordent le plus, il faut les resserrer en priorité. L'anglais est plus court : laisser la réplique finir naturellement plus tôt dans sa fenêtre, sans meubler ni ralentir.
-- Glossaire de marque, à créer une fois par langue dans HeyGen (`create_brand_glossary`) : Lynae (ne jamais traduire, prononcer « Lynaé »), les noms des 3 plantes, « lymphe ». Noter l'ID de chaque glossaire dans le journal.
+- Glossaire de marque, **un par langue, nommé exactement `Lynae IT`, `Lynae EN`, `Lynae ES`, `Lynae DE`** : Lynae (ne jamais traduire, prononcer « Lynaé »), les noms des 3 plantes, « lymphe ». Toujours chercher d'abord avec `list_brand_glossaries` et réutiliser celui qui porte ce nom ; ne le créer (`create_brand_glossary`) que s'il n'existe pas, pour ne jamais avoir de doublons. Existant : `Lynae IT` = `7dd7e0686a94450097dc82e0a79dd919`.
 
 ## 4. Production selon le type
 
@@ -168,12 +170,12 @@ Le flacon et l'étiquette Lynae ne sont **jamais** modifiés : un packaging avec
 
 ### C / D / E. Persos qui parlent (HeyGen)
 `create_video_translation` sur l'A-roll propre :
-- `outputLanguages: ["Italian"]`, `mode: "precision"`
+- `outputLanguages` : **une seule langue**, celle du SRT du job (nom du tableau des langues : `Italian`, `English (UK)`, `Spanish (Spain)`, `German (Germany)`, tous vérifiés disponibles sur le plan le 21/12), `mode: "precision"`
 - `srt` = script cible minuté (étape 3), `srtRole: "output"`
 - `speakerNum` = nombre de persos qui parlent
 - **`enableDynamicDuration: false`** (la durée reste celle du FR, donc les cuts ne bougent pas), `keepTheSameFormat: true`
-- `brandGlossaryId` de la langue
-- **Un job par réplique** (validé au benchmark V2 du 16/12) : chaque fenêtre de parole de la carte 2b est découpée en petit clip (de la fenêtre de parole exacte, pas plus), avec son propre SRT d'une seule réplique. Tous les jobs partent dans **un seul** `create_video_translation_batch`. Résultat : la parole ne déborde jamais d'une réplique sur la suivante, la durée de sortie est identique à l'image près, et HeyGen ne facture que les fenêtres parlées (6 crédits au lieu de 16 pour la même vidéo).
+- `brandGlossaryId` : le glossaire `Lynae {LANG}` de la langue (étape 3)
+- **Un job par réplique et par langue** (validé au benchmark V2 du 16/12) : chaque fenêtre de parole de la carte 2b est découpée en petit clip (de la fenêtre de parole exacte, pas plus), uploadé une fois, puis un SRT d'une seule réplique par langue. Tous les jobs partent ensemble dans `create_video_translation_batch` (100 jobs max par batch). Résultat : la parole ne déborde jamais d'une réplique sur la suivante, la durée de sortie est identique à l'image près, et HeyGen ne facture que les fenêtres parlées (6 crédits au lieu de 16 pour la même vidéo).
 - Uploads : `create_asset_upload_batch` (mp4 en `video/mp4`, SRT en **`application/x-subrip`**, `text/plain` est refusé), PUT avec `curl` en parallèle (8 à la fois), puis `complete_asset_batch`. Copier les signatures d'URL par script, jamais à la main (deux 403 au V2 à cause d'une signature recopiée de travers).
 - Suivi : un seul `bulk_video_translation_statuses` pour noter les `video_id`, puis télécharger en boucle sur `https://resource2.heygen.ai/video_translate/{video_id}/original.mp4` (200 + fichier > 100 Ko = prêt). Environ 7 min pour 25 répliques.
 - À réception : remettre chaque clip au nombre d'images exact de sa source (24 i/s, `tpad` + `-frames:v`, audio `apad,atrim`), en .mov pcm.
@@ -268,4 +270,5 @@ Tout doit passer. Sinon, corriger et relancer seul :
 - 20/12 : les nouvelles vidéos oneshot intègrent la traduction (question « FR seul ou 4 langues » au début, annexe G de `oneshot`). Ce skill garde les winners, toujours traduits avec le process de leur création.
 - 20/12 : passage à **4 langues** (IT, EN UK, ES, DE) pour viser Italie, UK, Espagne, Allemagne. Toute nouvelle vidéo FR passera par ce skill dans les 4 langues. Lancement : ~60 winners × 4 langues, 1 à 5 hooks par vidéo. À surveiller : crédits HeyGen (≈ 6 crédits par vidéo et par langue pour une réaliste, soit ≈ 1 400 crédits pour le lancement, au-dessus des 1 000 crédits/mois du Pro).
 - 19/12 : passage en mode **80/20 pour envoyer du volume** (Victor). On ne refait plus les plans non nécessaires : le bus et les affiches corrigés au Genjutsu sur une vidéo précédente ne seraient plus refaits. Seuls changent les textes clés : hooks, sous-titres, textes affichés au montage, badges. Le secondaire peut rester en français. Plus d'audit culturel ni de validation préalable pour les petites corrections.
+- 21/12 : relecture du skill. Mode autonome par défaut (« traduction » suffit, plus aucune question). Un job HeyGen par réplique **et par langue** (un job n'a qu'un SRT), 100 jobs max par batch. Glossaires `Lynae {LANG}` réutilisés au lieu d'être recréés. Mots de Victor jamais resserrés.
 - 16/12 : sur un clip HeyGen d'un seul mot (« Sì »), HeyGen a ajouté un 2e « Sì » audio sans bouger la bouche. Contrôler chaque clip court à la transcription et couper le son en trop.
