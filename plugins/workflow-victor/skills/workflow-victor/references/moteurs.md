@@ -66,7 +66,7 @@ Kling 3/4, Gemini Omni 1.2 et Seedance ne servent plus aux nouvelles prods. Ils 
 
 ## HeyGen (doublage des répliques)
 
-- `create_video_translation_batch`, une réplique par job, les langues ensemble dans `outputLanguages`, `enableDynamicDuration: false`, `mode: precision`. Détails : references/traduction.md.
+- `create_video_translation_batch`, un job par réplique **et par langue** (un job n'a qu'un SRT, donc une seule langue dans `outputLanguages`), tous dans le même batch (100 jobs max, sinon plusieurs batchs), `enableDynamicDuration: false`, `mode: precision`. Détails : references/traduction.md.
 - ≈ 0,085 € le crédit (Pro 99 $ / 1000 crédits) ; ≈ 6 crédits par vidéo réaliste de 2 min et par langue. Solde : `get_current_user` avant et après.
 
 ## Genjutsu Lite (texte d'un élément clé)
