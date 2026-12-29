@@ -20,6 +20,8 @@ export type CapTheme = {
   lineSize?: number; // "line" mode font size (default 64)
   emScale?: number; // size of *word* relative to the line (default 1.22)
   emWeight?: number;
+  color?: string;
+  shadow?: string;
 };
 export const DEFAULT_CAP_THEME: CapTheme = { bigFont: HELV, bigWeight: 700, bigSpacing: "-0.03em", smallFont: SF, accent: C.lime };
 const CapThemeCtx = React.createContext<CapTheme>(DEFAULT_CAP_THEME);
@@ -87,7 +89,7 @@ const LineCaption: React.FC<{ g: CapGroup; y: number; th: CapTheme }> = ({ g, y,
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", top: y }}>
-      <div style={{ maxWidth: 900, textAlign: "center", fontFamily: th.bigFont, fontWeight: th.bigWeight, fontSize: th.lineSize ?? 64, letterSpacing: th.bigSpacing, lineHeight: 1.12, color: "#F6F2EA", textShadow: "0 2px 20px rgba(0,0,0,.45)" }}>
+      <div style={{ maxWidth: 900, textAlign: "center", fontFamily: th.bigFont, fontWeight: th.bigWeight, fontSize: th.lineSize ?? 64, letterSpacing: th.bigSpacing, lineHeight: 1.12, color: th.color ?? "#F6F2EA", textShadow: th.shadow ?? "0 2px 20px rgba(0,0,0,.45)" }}>
         {g.toks.map((t, i) => {
           const em = /^\*.*\*[,.!?:;]*$/.test(t.text);
           const txt = t.text.replace(/\*/g, "");

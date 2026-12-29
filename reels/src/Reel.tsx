@@ -22,6 +22,9 @@ export type ReelConfig = {
   topShade?: boolean; // darken a repaired top band
   capTheme?: CapTheme; // per-reel caption look (default: validated art direction)
   lowerShade?: boolean; // darken the lower third where a burned-in banner was repaired (captions sit there)
+  matte?: string; // folder of matted frames (NNNNN.webp): lets a scene's `behind` layer live between her and the wall
+  music?: { src: string; volume: number };
+  sfx?: { at: number; src: string; volume?: number }[]; // at = SOURCE seconds
   flow?: boolean; // fluid scene changes: each scene dissolves in over the previous one with a soft push and focus pull
 };
 
@@ -104,6 +107,7 @@ export const makeReel = (cfg: ReelConfig) => {
             ) : (
               <FacePieces a={a} b={b} extendLast={isLast} />
             )}
+            {s.behind}
           </AbsoluteFill>
           {cfg.topShade ? <TopShade /> : null}
           {cfg.lowerShade ? <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 52%, rgba(0,0,0,.72) 66%, rgba(0,0,0,.78) 100%)" }} /> : null}
@@ -134,6 +138,12 @@ export const makeReel = (cfg: ReelConfig) => {
             trimBefore={k.srcInFrame}
             volume={(f: number) => interpolate(f, [0, 2, k.len - 2, k.len], [0, 1, 1, 0], clamp)}
           />
+        </Sequence>
+      ))}
+      {cfg.music ? <Audio src={staticFile(cfg.music.src)} volume={cfg.music.volume} /> : null}
+      {(cfg.sfx ?? []).map((x, i) => (
+        <Sequence key={`x${i}`} from={Math.max(0, Math.round(clock(x.at)))} durationInFrames={40} layout="none">
+          <Audio src={staticFile(`audio/${x.src}.wav`)} volume={x.volume ?? 0.3} />
         </Sequence>
       ))}
       {SCENES.map((s, i) => {
