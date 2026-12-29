@@ -23,6 +23,14 @@ const faces: [string, string, string, string][] = [
   ["CDisplay", "fonts/InterDisplay-Light.otf", "300", "normal"],
   ["CSerif", "fonts/LiberationSerif-Regular.ttf", "400", "normal"],
   ["CSerif", "fonts/LiberationSerif-Italic.ttf", "400", "italic"],
+  ["InstrumentSerif", "fonts/InstrumentSerif-Regular.ttf", "400", "normal"],
+  ["InstrumentSerif", "fonts/InstrumentSerif-Italic.ttf", "400", "italic"],
+  ["InterTight", "fonts/InterTight.ttf", "100 900", "normal"],
+  ["DMSans", "fonts/DMSans.ttf", "100 1000", "normal"],
+  ["Manrope", "fonts/Manrope.ttf", "200 800", "normal"],
+  ["Cormorant", "fonts/CormorantGaramond.ttf", "300 700", "normal"],
+  ["Cormorant", "fonts/CormorantGaramond-Italic.ttf", "300 700", "italic"],
+  ["PlayfairIt", "fonts/PlayfairDisplay-Italic.ttf", "400 900", "italic"],
 ];
 
 export const fontsReady = Promise.all(

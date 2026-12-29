@@ -12,6 +12,7 @@ import { ROBIN07 } from "./edit/robin07";
 import { ROBIN08 } from "./edit/robin08";
 import { RAVITO } from "./edit/ravito";
 import { CANDICE01 } from "./edit/candice01";
+import { CAPTION_STILLS } from "./candice/CaptionStyles";
 import { KuhnReel, KUHN_FRAMES } from "./kuhn/KuhnReel";
 import { KuhnReel2, KUHN2_FRAMES } from "./kuhn/KuhnReel2";
 import { STILLS } from "./kuhn/Slides";
@@ -41,6 +42,7 @@ export const Root: React.FC = () => (
     ))}
     <Composition id="Kuhn02" component={KuhnReel2} durationInFrames={KUHN2_FRAMES} fps={FPS} width={W} height={H} />
     {STILLS.map((s) => <Still key={s.id} id={s.id} component={s.c} width={1080} height={s.h} />)}
+    {CAPTION_STILLS.map((s) => <Still key={s.id} id={s.id} component={s.c} width={1080} height={s.h} />)}
     {LT_STILLS.map((s) => <Still key={s.id} id={s.id} component={s.c} width={1080} height={s.h} />)}
     <Composition id="LittleT1" component={LittleT1} durationInFrames={LT1_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="LittleT2" component={LittleT2} durationInFrames={LT2_FRAMES} fps={FPS} width={W} height={H} />
