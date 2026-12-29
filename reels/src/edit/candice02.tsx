@@ -67,7 +67,7 @@ export const CANDICE02: ReelConfig = {
   face: { x: 500, y: 760 },
   flow: true,
   softShade: true,
-  music: { src: "audio/candice02_music.wav", volume: 0.13 },
+  music: { src: "audio/candice02_music.wav", volume: 0.17 },
   sfx: [
     { at: 0.02, src: "swish", volume: 0.32 },
     { at: 1.98, src: "swish2", volume: 0.22 },
