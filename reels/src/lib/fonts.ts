@@ -18,6 +18,11 @@ const faces: [string, string, string, string][] = [
   ["Fraunces", "fonts/Fraunces-900.ttf", "900", "normal"],
   ["Caveat", "fonts/Caveat-700.ttf", "700", "normal"],
   ["ArchivoBlack", "fonts/ArchivoBlack.ttf", "400", "normal"],
+  // Candice (fashion): tight grotesk + editorial serif
+  ["CDisplay", "fonts/InterDisplay-Medium.otf", "500", "normal"],
+  ["CDisplay", "fonts/InterDisplay-Light.otf", "300", "normal"],
+  ["CSerif", "fonts/LiberationSerif-Regular.ttf", "400", "normal"],
+  ["CSerif", "fonts/LiberationSerif-Italic.ttf", "400", "italic"],
 ];
 
 export const fontsReady = Promise.all(

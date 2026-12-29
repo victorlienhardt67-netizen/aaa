@@ -6,7 +6,18 @@ import { useAt } from "../edit/clock";
 import type { Word } from "../edit/cut";
 
 /** Per-reel caption look. Default = validated art direction (Helvetica Bold / SF Pro, lime keyword). */
-export type CapTheme = { bigFont: string; bigWeight: number; bigSpacing: string; smallFont: string; accent: string; accentBg?: string; accentText?: string };
+export type CapTheme = {
+  bigFont: string;
+  bigWeight: number;
+  bigSpacing: string;
+  smallFont: string;
+  accent: string;
+  accentBg?: string;
+  accentText?: string;
+  /** "line": one calm centred line, words fading in, *word* set in the italic serif (Candice). */
+  mode?: "stack" | "line";
+  emFont?: string;
+};
 export const DEFAULT_CAP_THEME: CapTheme = { bigFont: HELV, bigWeight: 700, bigSpacing: "-0.03em", smallFont: SF, accent: C.lime };
 const CapThemeCtx = React.createContext<CapTheme>(DEFAULT_CAP_THEME);
 export const CapThemeProvider = CapThemeCtx.Provider;
@@ -67,12 +78,35 @@ const Pop: React.FC<{ at: number; children: React.ReactNode; style?: React.CSSPr
  * Face-cam captions — layout/animation of the 0b82 / 467e references (big word + small companion
  * line glued to it, word-by-word blur pop, sitting on the chest). Helvetica Bold / SF Pro, lime keyword.
  */
+/** One calm line: words fade up softly, *word* in the italic serif. */
+const LineCaption: React.FC<{ g: CapGroup; y: number; th: CapTheme }> = ({ g, y, th }) => {
+  const at = useAt();
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", top: y }}>
+      <div style={{ maxWidth: 900, textAlign: "center", fontFamily: th.bigFont, fontWeight: th.bigWeight, fontSize: 64, letterSpacing: th.bigSpacing, lineHeight: 1.12, color: "#F6F2EA", textShadow: "0 4px 24px rgba(0,0,0,.55)" }}>
+        {g.toks.map((t, i) => {
+          const em = /^\*.*\*[,.!?:;]*$/.test(t.text);
+          const txt = t.text.replace(/\*/g, "");
+          const p = interpolate(f, [at(t.s) - 1, at(t.s) + 6], [0, 1], { ...clamp, easing: easeOut });
+          return (
+            <span key={i} style={{ display: "inline-block", marginRight: "0.24em", opacity: p, translate: `0 ${(1 - p) * 10}px`, ...(em ? { fontFamily: th.emFont, fontStyle: "italic", fontWeight: 400, fontSize: "1.22em", letterSpacing: "-0.01em", lineHeight: 0.9 } : {}) }}>
+              {txt}
+            </span>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const Captions: React.FC<{ groups: CapGroup[]; y?: number }> = ({ groups, y = 1240 }) => {
   const at = useAt();
   const f = useCurrentFrame();
   const th = React.useContext(CapThemeCtx);
   const g = groups.find((gr) => f >= at(gr.start) - 1 && f < at(gr.end) - 1);
   if (!g) return null;
+  if (th.mode === "line") return <LineCaption g={g} y={y} th={th} />;
   const bigToks = g.toks.filter((t) => t.big);
   const smallToks = g.toks.filter((t) => !t.big);
   const bigLen = bigToks.map((t) => t.text).join(" ").length;
