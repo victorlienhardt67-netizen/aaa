@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio, Video } from "@remotion/media";
 import { clamp, easeOut, prog } from "./lib/anim";
 import { C } from "./lib/tokens";
@@ -22,6 +22,17 @@ export type ReelConfig = {
   topShade?: boolean; // darken a repaired top band
   capTheme?: CapTheme; // per-reel caption look (default: validated art direction)
   lowerShade?: boolean; // darken the lower third where a burned-in banner was repaired (captions sit there)
+  flow?: boolean; // fluid scene changes: each scene dissolves in over the previous one with a soft push and focus pull
+};
+
+const OV = 8; // overlap (frames) of a "flow" scene change
+
+/** Incoming side of a "flow" scene change: dissolve + gentle push-in + focus pull, expo-eased. */
+const FlowIn: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const f = useCurrentFrame();
+  const k = interpolate(f, [0, OV], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) });
+  if (k >= 1) return <>{children}</>;
+  return <AbsoluteFill style={{ opacity: Math.min(1, k * 1.6), scale: String(1.07 - 0.07 * k), filter: `blur(${(1 - k) * 14}px)` }}>{children}</AbsoluteFill>;
 };
 
 /** Build a reel composition from its config. */
@@ -130,9 +141,12 @@ export const makeReel = (cfg: ReelConfig) => {
         const b = sceneEnd(i);
         const local = (src: number) => clock(src) - a;
         return (
-          <Sequence key={i} from={a} durationInFrames={b - a} name={`${s.kind} ${s.from}`}>
+          <Sequence key={i} from={a} durationInFrames={b - a + (cfg.flow && i < SCENES.length - 1 ? OV : 0)} name={`${s.kind} ${s.from}`}>
             <ClockProvider clock={local}>
-              {s.kind === "fc" ? <FaceScene s={s} a={a} b={b} isLast={i === SCENES.length - 1} /> : <Drift dur={b - a}>{s.node}</Drift>}
+              {(() => {
+                const body = s.kind === "fc" ? <FaceScene s={s} a={a} b={b} isLast={i === SCENES.length - 1} /> : <Drift dur={b - a}>{s.node}</Drift>;
+                return cfg.flow && i > 0 ? <FlowIn>{body}</FlowIn> : body;
+              })()}
             </ClockProvider>
           </Sequence>
         );

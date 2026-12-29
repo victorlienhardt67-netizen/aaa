@@ -11,6 +11,7 @@ import { ROBIN06 } from "./edit/robin06";
 import { ROBIN07 } from "./edit/robin07";
 import { ROBIN08 } from "./edit/robin08";
 import { RAVITO } from "./edit/ravito";
+import { CANDICE01 } from "./edit/candice01";
 import { KuhnReel, KUHN_FRAMES } from "./kuhn/KuhnReel";
 import { KuhnReel2, KUHN2_FRAMES } from "./kuhn/KuhnReel2";
 import { STILLS } from "./kuhn/Slides";
@@ -30,6 +31,7 @@ const reels = [
   { id: "Robin07", ...makeReel(ROBIN07) },
   { id: "Robin08", ...makeReel(ROBIN08) },
   { id: "Ravito", ...makeReel(RAVITO) },
+  { id: "Candice01", ...makeReel(CANDICE01) },
 ];
 
 export const Root: React.FC = () => (

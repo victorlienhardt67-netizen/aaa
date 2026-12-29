@@ -1,12 +1,14 @@
 # Remove burned-in word-by-word subtitles (white bold text in a fixed horizontal band) from a 16:9 source.
 # Thin white strokes are kept, large white areas (shirts, skies) are excluded by a morphological opening.
 # Usage: python3 -I clean_subs.py src.mp4 dst.mp4 [y0=600] [y1=705] [x0=360] [x1=1560]
-import cv2, numpy as np, sys, subprocess
+import cv2, numpy as np, sys, subprocess, os
+# CLEAN_T: min-channel threshold for text pixels (lower also catches anti-aliased halos); CLEAN_D: mask dilation
+T, DIL = int(os.environ.get("CLEAN_T", "200")), int(os.environ.get("CLEAN_D", "9"))
 src, dst = sys.argv[1], sys.argv[2]
 Y0, Y1, X0, X1 = (int(v) for v in (sys.argv[3:7] + ["600", "705", "360", "1560"][len(sys.argv[3:7]):]))
 
 def text_mask(band):
-    white = (band.min(axis=2) > 200).astype(np.uint8) * 255
+    white = (band.min(axis=2) > T).astype(np.uint8) * 255
     big = cv2.morphologyEx(white, cv2.MORPH_OPEN, np.ones((17, 17), np.uint8))
     big = cv2.dilate(big, np.ones((5, 5), np.uint8))
     m = cv2.subtract(white, big)
@@ -18,7 +20,7 @@ def text_mask(band):
         x, y, w, h, a = st[k]
         if a >= 12 and h <= 75:
             keep[lab == k] = 255
-    return cv2.dilate(keep, np.ones((9, 9), np.uint8))
+    return cv2.dilate(keep, np.ones((DIL, DIL), np.uint8))
 
 def clean(f):
     band = f[Y0:Y1, X0:X1]
