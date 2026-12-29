@@ -69,9 +69,9 @@ const travel = (f: number, a: number, d: number, from: number, e = expo) => {
 export const HookTrio: React.FC = () => {
   const { f, at } = useT();
   const it = [
-    { src: "p_carmy.png", x: 250, y: 60, w: 600, s: 0.3, fy: 900, fx: 0, r: 0 },
+    { src: "p_carmy.png", x: 145, y: -45, w: 770, s: 0.3, fy: 900, fx: 0, r: 0 },
     { src: "p_eddie.png", x: -170, y: 300, w: 720, s: 0.02, fy: 300, fx: -700, r: -3 },
-    { src: "p_kendall.png", x: 575, y: 235, w: 640, s: 0.16, fy: 300, fx: 700, r: 3, fl: "brightness(1.45) contrast(.94)" },
+    { src: "p_kendall.png", x: 505, y: 235, w: 640, s: 0.16, fy: 300, fx: 700, r: 3, fl: "brightness(1.45) contrast(.94)" },
   ];
   const breathe = interpolate(f, [0, 70], [0, 1], clamp);
   return (
@@ -407,7 +407,7 @@ export const Rail: React.FC = () => {
   const o = 1 - p01(f, at(51.22), at(51.22) + 6, smooth);
   return (
     <>
-      <div style={{ opacity: o }}>
+      <div style={{ position: "absolute", inset: 0, isolation: "isolate", zIndex: 0, opacity: o }}>
         <div style={{ position: "absolute", left: -40, top: 96, height: 12, width: 1160, background: "linear-gradient(180deg,#6B5138,#2C1E13)", boxShadow: "0 10px 14px rgba(40,24,10,.3)", scale: `${p01(f, a0 - 2, a0 + 12)} 1`, transformOrigin: "0 50%" }} />
         {[0, 1, 2, 3, 4, 5].map((i) => {
           const sway = Math.sin(f / 9 + i * 0.7) * X.v * 0.12 + Math.sin(f / 20 + i) * 0.6;
