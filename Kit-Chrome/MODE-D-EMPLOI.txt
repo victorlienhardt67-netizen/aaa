@@ -1,0 +1,56 @@
+LYNAÉ • TRADUCTIONS AUTOMATIQUES • MODE D'EMPLOI
+
+À FAIRE UNE SEULE FOIS (10 minutes)
+
+1. Le dossier de réception
+   Créer un dossier, par exemple Documents\Lynae-Traductions.
+   Y copier Ranger-les-zips.bat et Ranger-les-zips.ps1.
+
+2. Chrome télécharge dans ce dossier
+   Chrome > Paramètres > Téléchargements :
+   - Emplacement : Documents\Lynae-Traductions
+   - « Toujours demander où enregistrer les fichiers » : DÉSACTIVÉ
+   (Sans ça, Chrome ouvre une fenêtre à chaque zip et tout se bloque.)
+   Au premier zip, si Chrome demande d'autoriser les téléchargements multiples pour claude.ai, cliquer sur Autoriser.
+
+3. Le tableau
+   drive.google.com > Nouveau > Importer un fichier > Lynae-Traductions.xlsx
+   Puis clic droit sur le fichier > Ouvrir avec > Google Sheets.
+   Fichier > Enregistrer au format Google Sheets, et le nommer « Lynae-Traductions ».
+   Vérifier l'onglet « Suivi » : la case « Vidéos au total » doit afficher 45.
+
+4. Lancer
+   Ouvrir le Google Sheet dans un onglet Chrome, puis ouvrir Claude in Chrome.
+   Coller le contenu de Prompt-Claude-in-Chrome.txt.
+   Conseil : la première fois, ajouter à la fin du prompt « Ne traite que la ligne 4 (007_FR-0007), puis arrête-toi. »
+   Vérifier le zip, puis relancer sans cette phrase pour les 45.
+
+PENDANT QUE ÇA TOURNE
+L'onglet « Suivi » du Google Sheet est le panneau de suivi :
+- les compteurs (à faire, en cours, prêtes, à vérifier, échecs, coût total) ;
+- la liste des vidéos en cours, à vérifier et en échec, avec le lien de leur conversation.
+Dans l'onglet « Videos », chaque ligne se colore selon son état :
+jaune = en cours, vert = OK, orange = à vérifier, rouge = échec.
+
+QUAND DES ZIPS SONT ARRIVÉS (à n'importe quel moment, autant de fois que tu veux)
+Double-cliquer sur Ranger-les-zips.bat dans Documents\Lynae-Traductions.
+Le script :
+- décompresse chaque zip dans Videos\ ;
+- range les zips traités dans Zips-ranges\ ;
+- crée les copies des doublons sous leur propre nom (091, 080, 589, 068, 801, 941, 670) ;
+- affiche la liste des vidéos prêtes, avec leurs langues.
+
+Résultat :
+Documents\Lynae-Traductions\Videos\
+  007_FR-0007\
+    FR\  HOOK_5_FR_007_FR-0007.mp4   SRT\HOOK_5_FR_007_FR-0007.srt
+    IT\  HOOK_5_IT_007_FR-0007.mp4   SRT\...
+    EN\  ...
+    ES\  ...
+    DE\  ...
+  021_FR-0021\
+  ...
+
+LES 9 CHANSONS
+Elles sont dans l'onglet « Chansons (a la main) » du tableau, et leurs musiques dans le dossier Chansons\
+(un zip par chanson : mp3 + sous-titres des 4 langues).

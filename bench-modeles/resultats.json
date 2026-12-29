@@ -1,0 +1,87 @@
+{
+ "ingrid_ref_hz": 201,
+ "T1_muse": {
+  "res": "720x1280",
+  "fps": "24/1",
+  "dur": 8.0,
+  "audio": true,
+  "hz": 237
+ },
+ "T1_magi2": {
+  "res": "1080x1920",
+  "fps": "25/1",
+  "dur": 8.08,
+  "audio": true,
+  "hz": 173
+ },
+ "T2_muse": {
+  "res": "720x1280",
+  "fps": "24/1",
+  "dur": 8.0,
+  "audio": true,
+  "hz": 215
+ },
+ "T2_magi2": {
+  "res": "1080x1920",
+  "fps": "25/1",
+  "dur": 8.08,
+  "audio": true,
+  "hz": 184
+ },
+ "T3_muse": {
+  "res": "720x1280",
+  "fps": "24/1",
+  "dur": 8.0,
+  "audio": true,
+  "hz": 113
+ },
+ "T4_muse": {
+  "res": "720x1280",
+  "fps": "24/1",
+  "dur": 8.0,
+  "audio": true,
+  "hz": 166
+ },
+ "T4_magi2": {
+  "res": "1080x1920",
+  "fps": "25/1",
+  "dur": 8.08,
+  "audio": true,
+  "hz": 111
+ },
+ "T1_happywan": {
+  "res": "720x1280",
+  "fps": "24/1",
+  "dur": 8.04,
+  "audio": true,
+  "hz": 190
+ },
+ "T2_happywan": {
+  "res": "720x1280",
+  "fps": "24/1",
+  "dur": 8.04,
+  "audio": true,
+  "hz": 195
+ },
+ "T3_magi2": {
+  "res": "1080x1920",
+  "fps": "25/1",
+  "dur": 8.08,
+  "audio": true,
+  "hz": 102
+ },
+ "T3_happywan": {
+  "res": "720x1280",
+  "fps": "24/1",
+  "dur": 8.04,
+  "audio": true,
+  "hz": 87
+ },
+ "T4_happywan": {
+  "res": "720x1280",
+  "fps": "24/1",
+  "dur": 8.04,
+  "audio": true,
+  "hz": 126
+ }
+}

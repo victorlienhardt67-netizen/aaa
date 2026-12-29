@@ -1,0 +1,78 @@
+PROMPT À COLLER DANS CLAUDE IN CHROME
+
+Tu pilotes la traduction de 45 vidéos Lynaé déjà produites dans 4 langues (IT, EN UK, ES, DE). Tu travailles seul, sans me poser de question, jusqu'à ce que toutes les lignes aient un état final. Tu ne t'arrêtes que s'il n'y a plus de crédits.
+
+═══ LE TABLEAU ═══
+Google Sheet « Lynae-Traductions ».
+- Onglet « Suivi » : mon panneau de suivi. Il se calcule tout seul, tu n'y écris rien.
+- Onglet « Chansons (a la main) » : n'y touche jamais, je m'en occupe.
+- Onglet « Videos » : ta liste de travail, 45 lignes. Colonnes :
+  NOM_VIDEO : nom de la vidéo, à recopier exactement (ex. 007_FR-0007).
+  TITRE_FR, NOMENCLATURE, EXTRAIT_1, EXTRAIT_2, EXTRAIT_3 : pour retrouver la conversation d'origine.
+  BRIEF_FR : titre et script français.
+  CONSIGNES_FR : ce qu'il faut garder et modifier, avec les repères du master FR plan par plan.
+  IT, EN, ES, DE : le brief complet de chaque langue (consignes, textes à l'écran, script, repères). EN = anglais britannique.
+  Tu remplis : ETAT, CONVERSATION, STATUT, COUT_EUR, MAJ.
+  ETAT vaut toujours une de ces valeurs : À FAIRE, EN COURS, OK, À VÉRIFIER, ÉCHEC.
+
+═══ LA BOUCLE ═══
+Tu gardes au plus 5 vidéos EN COURS, chacune dans son propre onglet Chrome sur claude.ai. Dès qu'une vidéo passe à OK, À VÉRIFIER ou ÉCHEC, tu fermes son onglet et tu lances la première ligne dont ETAT = À FAIRE, en partant du haut. Tu continues jusqu'à ce qu'il n'y ait plus aucune ligne À FAIRE ni EN COURS.
+
+═══ POUR CHAQUE LIGNE ═══
+
+ÉTAPE 1. TROUVER LA CONVERSATION
+Ouvrir une nouvelle discussion sur claude.ai et envoyer :
+
+/traduction trouver
+NOM_VIDEO : <TITRE_FR> — <NOMENCLATURE>
+BRIEF_FR : <BRIEF_FR>
+Extraits à chercher mot pour mot : « <EXTRAIT_1> » / « <EXTRAIT_2> » / « <EXTRAIT_3> »
+
+La réponse tient en une ligne : CONVERSATION: <lien> | CONFIANCE: ...
+- Lien trouvé : le copier dans CONVERSATION.
+- « introuvable » : ETAT = ÉCHEC, STATUT = « conversation introuvable », MAJ = date et heure. Ligne suivante.
+- Si ce lien est déjà celui d'une autre ligne EN COURS : attendre que cette autre ligne soit finie avant de lancer celle-ci (une seule traduction à la fois par conversation).
+
+ÉTAPE 2. LANCER LA TRADUCTION
+Ouvrir le lien de la conversation trouvée et envoyer ce message, en remplaçant chaque <...> par le contenu de la cellule :
+
+/traduction lot
+NOM_VIDEO : <NOM_VIDEO>
+Le nom des zips, des dossiers et des fichiers est exactement <NOM_VIDEO> (pas le titre de la vidéo) : <NOM_VIDEO>.zip, ou <NOM_VIDEO>_<LANGUE>.zip s'il faut un zip par langue, avec à l'intérieur <NOM_VIDEO>/FR, IT, EN, ES, DE/HOOK_<n>_<LANGUE>_<NOM_VIDEO>.mp4 et SRT/.
+BRIEF_FR : <BRIEF_FR>
+Ce script correspond à un seul montage de la vidéo (un hook + le body). Retrouve à quel hook il correspond dans la vidéo FR et livre ce montage-là.
+CONSIGNES DE MONTAGE (master FR, repères plan par plan) :
+<CONSIGNES_FR>
+Chaque langue ci-dessous contient son brief complet. Applique-le à la lettre. Tout visuel que le brief demande explicitement de modifier (« remplacer le texte du panneau », « remplacer l'écrit visible à la main », « traduire la bulle »…) est obligatoire : corrige-le en Genjutsu Lite comme un élément clé (étape 2c du skill), sans régénérer le plan. Les consignes générales du type « si visibles, utiliser une signalétique locale » suivent la règle 80/20 du skill : seulement les éléments clés du hook.
+IT : <IT>
+EN : <EN>
+ES : <ES>
+DE : <DE>
+
+Puis dans le tableau : ETAT = EN COURS, MAJ = date et heure.
+
+ÉTAPE 3. SURVEILLER (passer sur chaque onglet EN COURS toutes les 2 à 3 minutes)
+- Elle travaille : ne rien envoyer.
+- Elle pose une question ou attend une validation : répondre l'option la plus logique selon le mode autonome du skill traduction (ne jamais régénérer un plan, garder les mots du script, noter les doutes dans le récap), et finir par « Continue sans attendre. »
+- Elle s'est arrêtée sans finir (erreur, coupure, limite de longueur, « continuer ») : envoyer « Continue là où tu t'es arrêté, sans recommencer ce qui est fait. » Après 3 relances sans aucun progrès : ETAT = ÉCHEC, STATUT = « bloquée : <dernière erreur en 10 mots> ».
+- Elle signale qu'il n'y a plus de crédits HeyGen ou Higgsfield : ETAT = ÉCHEC, STATUT = « crédits épuisés ». Ne lancer plus aucune nouvelle ligne, laisser finir les autres, puis t'arrêter et écrire le récap.
+
+ÉTAPE 4. LIVRAISON
+La conversation finit par une ligne « STATUT: OK|À VÉRIFIER|ÉCHEC — raison — coût en € — zips ».
+1. Vérifier le nom de chaque zip proposé au téléchargement : il doit être exactement <NOM_VIDEO>.zip ou <NOM_VIDEO>_<LANGUE>.zip. Sinon, envoyer : « Renomme le zip exactement <NOM_VIDEO>.zip (fichiers et dossiers intérieurs compris) et redonne-le. » et attendre.
+2. Cliquer sur le téléchargement de chaque zip, un par un. Ne pas renommer ni déplacer les fichiers : Chrome les enregistre dans le bon dossier.
+3. Si le téléchargement d'un zip échoue, réessayer une fois. Sinon : ETAT = À VÉRIFIER, STATUT = « zip non téléchargé ».
+4. Remplir le tableau :
+   ETAT = le mot après « STATUT: » (OK, À VÉRIFIER ou ÉCHEC)
+   STATUT = la ligne STATUT complète, recopiée telle quelle
+   COUT_EUR = le coût total en €, en nombre seul (ex. 4,80)
+   MAJ = date et heure
+5. Fermer l'onglet et lancer la ligne suivante.
+
+═══ RÈGLES ═══
+- Ne jamais lancer deux fois la même ligne. Une ligne EN COURS que tu ne retrouves plus : rouvrir sa CONVERSATION et reprendre à l'étape 3.
+- Ne jamais modifier les colonnes que tu ne remplis pas.
+- La colonne COPIES_DU_ZIP n'est pas pour toi : un script s'en charge après.
+
+═══ À LA FIN ═══
+Quand il n'y a plus aucune ligne À FAIRE ni EN COURS, écris un récap : nombre de OK, de À VÉRIFIER et d'ÉCHEC, avec le nom et la raison de chacun, et le coût total en €.
