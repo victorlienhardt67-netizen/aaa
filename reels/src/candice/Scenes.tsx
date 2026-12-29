@@ -10,13 +10,13 @@ import { clamp } from "../lib/anim";
 import { useAt } from "../edit/clock";
 
 export const K = { ink: "#141210", cream: "#F4EFE6", brass: "#C8A96A", orange: "#F2622E", green: "#1E4A37" };
-export const DISPLAY = "CDisplay";
-export const SERIF = "CSerif";
+export const DISPLAY = "InterTight";
+export const SERIF = "InstrumentSerif";
 
-const expo = Easing.bezier(0.16, 1, 0.3, 1);
-const smooth = Easing.bezier(0.65, 0, 0.35, 1);
+export const expo = Easing.bezier(0.16, 1, 0.3, 1);
+export const smooth = Easing.bezier(0.65, 0, 0.35, 1);
 const accel = Easing.bezier(0.5, 0, 0.75, 0);
-const p01 = (f: number, a: number, b: number, e = expo) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: e });
+export const p01 = (f: number, a: number, b: number, e = expo) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: e });
 
 /** width / height of each cut-out, so layouts can be computed. */
 const AR: Record<string, number> = { tracker: 897 / 713, pens: 1400 / 609, notebook: 1119 / 712, keyring: 1006 / 923, keyboard: 1400 / 579, organizer: 1400 / 749, tote: 844 / 1002, envelope: 895 / 966 };
@@ -26,7 +26,7 @@ type Line = { at: number; text: string };
 /* ---------------- building blocks ---------------- */
 
 /** Full-bleed photographic plate with a slow camera drift (moves less than the objects: parallax). */
-const Plate: React.FC<{ src: string; drift?: number; dark?: number }> = ({ src, drift = 0.05, dark = 0 }) => {
+export const Plate: React.FC<{ src: string; drift?: number; dark?: number }> = ({ src, drift = 0.05, dark = 0 }) => {
   const f = useCurrentFrame();
   const s = 1.04 + interpolate(f, [0, 240], [0, drift], clamp);
   return (
@@ -39,7 +39,7 @@ const Plate: React.FC<{ src: string; drift?: number; dark?: number }> = ({ src, 
 };
 
 /** Directional motion blur from the element's own velocity (px/frame). */
-const MBlur: React.FC<{ id: string; vx: number; vy: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ id, vx, vy, children, style }) => {
+export const MBlur: React.FC<{ id: string; vx: number; vy: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ id, vx, vy, children, style }) => {
   const bx = Math.min(28, Math.abs(vx) * 0.3);
   const by = Math.min(28, Math.abs(vy) * 0.3);
   const on = bx + by > 0.5;
@@ -58,7 +58,7 @@ const MBlur: React.FC<{ id: string; vx: number; vy: number; children: React.Reac
 };
 
 /** A cut-out that travels from an offset to rest (expo), blurred while moving; optional exit. */
-const Obj: React.FC<{ id: string; src: string; at: number; dur?: number; x: number; y: number; w: number; from?: [number, number]; rot?: [number, number]; shadow?: string; out?: number; outTo?: [number, number]; style?: React.CSSProperties; imgFilter?: string }> = ({
+export const Obj: React.FC<{ id: string; src: string; at: number; dur?: number; x: number; y: number; w: number; from?: [number, number]; rot?: [number, number]; shadow?: string; out?: number; outTo?: [number, number]; style?: React.CSSProperties; imgFilter?: string }> = ({
   id,
   src,
   at,
@@ -93,7 +93,7 @@ const Obj: React.FC<{ id: string; src: string; at: number; dur?: number; x: numb
 };
 
 /** Text that rises out of a mask (no box): light and precise. */
-const Rise: React.FC<{ at: number; x: number; y: number; align?: "left" | "center" | "right"; rot?: number; out?: number; children: React.ReactNode }> = ({ at, x, y, align = "left", rot = 0, out, children }) => {
+export const Rise: React.FC<{ at: number; x: number; y: number; align?: "left" | "center" | "right"; rot?: number; out?: number; children: React.ReactNode }> = ({ at, x, y, align = "left", rot = 0, out, children }) => {
   const f = useCurrentFrame();
   const p = p01(f, at - 2, at + 14);
   const o = out === undefined ? 0 : p01(f, out, out + 8, smooth);
@@ -106,9 +106,10 @@ const Rise: React.FC<{ at: number; x: number; y: number; align?: "left" | "cente
   );
 };
 
-const sans = (size: number, color = K.cream, weight = 300): React.CSSProperties => ({ fontFamily: DISPLAY, fontWeight: weight, fontSize: size, color, letterSpacing: "-0.005em", lineHeight: 1.08, whiteSpace: "nowrap", display: "block" });
-const serif = (size: number, color = K.cream): React.CSSProperties => ({ fontFamily: SERIF, fontStyle: "italic", fontSize: size, color, letterSpacing: "-0.01em", lineHeight: 1, whiteSpace: "nowrap", display: "block" });
-const caps = (size: number, color = K.cream): React.CSSProperties => ({ fontFamily: DISPLAY, fontWeight: 500, fontSize: size, color, letterSpacing: "0.32em", textTransform: "uppercase", whiteSpace: "nowrap", display: "block" });
+export const sans = (size: number, color = K.cream, weight = 300): React.CSSProperties => ({ fontFamily: DISPLAY, fontWeight: weight, fontSize: size, color, letterSpacing: "-0.005em", lineHeight: 1.08, whiteSpace: "nowrap", display: "block" });
+export const serif = (size: number, color = K.cream): React.CSSProperties => ({ fontFamily: SERIF, fontStyle: "italic", fontSize: size, color, letterSpacing: "-0.01em", lineHeight: 1, whiteSpace: "nowrap", display: "block" });
+export const serifR = (size: number, color = K.cream): React.CSSProperties => ({ fontFamily: SERIF, fontSize: size, color, letterSpacing: "-0.01em", lineHeight: 1, whiteSpace: "nowrap", display: "block" });
+export const caps = (size: number, color = K.cream): React.CSSProperties => ({ fontFamily: DISPLAY, fontWeight: 500, fontSize: size, color, letterSpacing: "0.32em", textTransform: "uppercase", whiteSpace: "nowrap", display: "block" });
 
 /* ---------------- overlay: profile title on her face-cam ---------------- */
 
@@ -153,22 +154,22 @@ export const CdEnvelope: React.FC<{ gifts: Gift[]; top: string; finale: Line }> 
           const h = g.w / AR[g.img];
           const next = gifts[i + 1] ? at(gifts[i + 1].at) - 7 : fin;
           return (
-            <div key={i} style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 ${1920 - lip - 60}px 0)` }}>
-              <Obj id={`gift${i}`} src={`${g.img}.png`} at={at(g.at) - 4} dur={18} x={540 - g.w / 2} y={lip + 50 - h} w={g.w} from={[0, h + 80]} outTo={[0, h + 120]} rot={[i % 2 ? 5 : -5, i % 2 ? 2 : -2]} out={next} />
+            <div key={i} style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 ${1920 - lip - 34}px 0)` }}>
+              <Obj id={`gift${i}`} src={`${g.img}.png`} at={at(g.at) - 4} dur={18} x={540 - g.w / 2} y={lip + 22 - h} w={g.w} from={[0, h + 60]} outTo={[0, h + 100]} rot={[i % 2 ? 5 : -5, i % 2 ? 2 : -2]} out={next} />
             </div>
           );
         })}
         <Img src={staticFile("img/candice/envelope.png")} style={{ position: "absolute", left: ex, top: ey, width: ew, clipPath: `inset(${pocket * 100}% 0 0 0)` }} />
       </div>
       <Rise at={at(gifts[0].at) - 3} x={150} y={170} rot={-7} out={fin}>
-        <span style={sans(44)}>{top}</span>
+        <span style={caps(22)}>{top}</span>
       </Rise>
       {gifts.map((g, i) => {
         const o = gifts[i + 1] ? at(gifts[i + 1].at) - 5 : fin;
         return (
           <React.Fragment key={`n${i}`}>
             <Rise at={at(g.at) - 1} x={540} y={330} align="center" out={o}>
-              <span style={sans(66, K.cream, 500)}>{g.name}</span>
+              <span style={serifR(76)}>{g.name}</span>
             </Rise>
             {(g.sub ?? []).map((s, k) => (
               <Rise key={k} at={at(s.at)} x={540} y={430 + k * 66} align="center" out={o}>
@@ -208,18 +209,18 @@ export const CdPage: React.FC<{ lead: Line; key1: [string, string]; keyAt: numbe
         <Img src={staticFile("img/candice/pens.png")} style={{ position: "absolute", left: -40, top: -300, width: 640, rotate: "-32deg", transformOrigin: "6% 92%", filter: "drop-shadow(22px 36px 26px rgba(60,40,20,.32))" }} />
       </div>
       <Rise at={a0} x={110} y={290}>
-        <span style={sans(46, K.ink)}>{lead.text}</span>
+        <span style={serifR(58, K.ink)}>{lead.text}</span>
       </Rise>
       <Rise at={at(keyAt)} x={100} y={360}>
-        <span style={serif(150, K.ink)}>{key1[0]}</span>
+        <span style={serif(118, K.ink)}>{key1[0]}</span>
       </Rise>
-      <Rise at={at(keyAt) + 5} x={100} y={510}>
-        <span style={serif(150, K.ink)}>{key1[1]}</span>
+      <Rise at={at(keyAt) + 5} x={100} y={478}>
+        <span style={serif(118, K.ink)}>{key1[1]}</span>
       </Rise>
       {brands.map((b, i) => (
         <React.Fragment key={i}>
           <Rise at={at(b.at)} x={112} y={1420 + i * 100}>
-            <span style={sans(48, K.ink, 500)}>{b.text}</span>
+            <span style={caps(26, K.ink)}>{b.text}</span>
           </Rise>
           <div style={{ position: "absolute", left: 112, top: 1488 + i * 100, height: 1.5, width: 400 * p01(f, at(b.at), at(b.at) + 16), background: K.ink, opacity: 0.55 }} />
         </React.Fragment>
@@ -294,7 +295,7 @@ export const CdDesk: React.FC<{ lead: Line; key1: Line; pieces: Piece[]; note: L
       <Plate src="plate_desk.jpg" dark={0.1} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,7,6,.65) 0%, rgba(8,7,6,0) 26%)" }} />
       <Rise at={at(lead.at)} x={540} y={150} align="center">
-        <span style={sans(42)}>{lead.text}</span>
+        <span style={serifR(54)}>{lead.text}</span>
       </Rise>
       <Rise at={at(key1.at)} x={540} y={206} align="center">
         <span style={serif(126)}>{key1.text}</span>
@@ -319,7 +320,7 @@ export const CdDesk: React.FC<{ lead: Line; key1: Line; pieces: Piece[]; note: L
       {pieces.map((p, i) =>
         p.label ? (
           <Rise key={i} at={at(p.label.at) + 7} x={p.labelPos[0]} y={p.labelPos[1] - 62} align={p.labelPos[0] > 540 ? "right" : "left"}>
-            <span style={sans(46, K.cream, 500)}>{p.label.text}</span>
+            <span style={serifR(58)}>{p.label.text}</span>
           </Rise>
         ) : null,
       )}
@@ -350,7 +351,7 @@ export const CdFrame: React.FC<{ img: string; lightAt: number; title: Line; key1
       </AbsoluteFill>
       <AbsoluteFill style={{ boxShadow: "inset 0 0 140px 90px #070605" }} />
       <Rise at={at(title.at)} x={540} y={1560} align="center">
-        <span style={sans(42)}>{title.text}</span>
+        <span style={serifR(52)}>{title.text}</span>
       </Rise>
       <Rise at={at(key1.at)} x={540} y={1616} align="center">
         <span style={serif(92)}>{key1.text}</span>
@@ -379,5 +380,53 @@ export const CommentCTA: React.FC<{ at: number; word: Line }> = ({ at: atSrc, wo
         </div>
       </div>
     </div>
+  );
+};
+
+/* ---------------- hook: editorial title on her face-cam (she stays untouched) ---------------- */
+
+export const HookTitle: React.FC<{ kicker: Line; title: Line[]; out: number }> = ({ kicker, title, out }) => {
+  const at = useAt();
+  const f = useCurrentFrame();
+  const sh = p01(f, at(kicker.at) - 2, at(kicker.at) + 16, smooth) * (1 - p01(f, at(out), at(out) + 8, smooth));
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,7,6,.62) 0%, rgba(8,7,6,0) 30%)", opacity: sh }} />
+      <Rise at={at(kicker.at)} x={540} y={150} align="center" out={at(out)}>
+        <span style={caps(22)}>{kicker.text}</span>
+      </Rise>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 196, display: "flex", justifyContent: "center", gap: 22 }}>
+        {title.map((w, i) => (
+          <div key={i} style={{ position: "relative", width: "auto" }}>
+            <Rise at={at(w.at)} x={0} y={0} out={at(out)}>
+              <span style={i === title.length - 1 ? serif(112) : serifR(112)}>{w.text}</span>
+            </Rise>
+            <span style={{ ...serifR(112), visibility: "hidden" }}>{w.text}</span>
+          </div>
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------------- profile insert: one strong still life, slow push, the profile name ---------------- */
+
+export const CdProfile: React.FC<{ plate: string; kicker: string; name: Line }> = ({ plate, kicker, name }) => {
+  const at = useAt();
+  const f = useCurrentFrame();
+  const s = interpolate(f, [0, 40], [1.14, 1.04], { ...clamp, easing: expo });
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#070605" }}>
+      <AbsoluteFill style={{ scale: String(s) }}>
+        <Img src={staticFile(`img/candice/${plate}`)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      </AbsoluteFill>
+      <AbsoluteFill style={{ background: "radial-gradient(90% 60% at 50% 50%, rgba(0,0,0,.05) 30%, rgba(0,0,0,.55) 100%)" }} />
+      <Rise at={at(name.at) - 2} x={540} y={790} align="center">
+        <span style={caps(22)}>{kicker}</span>
+      </Rise>
+      <Rise at={at(name.at)} x={540} y={834} align="center">
+        <span style={serif(150)}>{name.text}</span>
+      </Rise>
+    </AbsoluteFill>
   );
 };

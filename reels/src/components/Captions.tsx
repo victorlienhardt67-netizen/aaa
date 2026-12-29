@@ -17,6 +17,9 @@ export type CapTheme = {
   /** "line": one calm centred line, words fading in, *word* set in the italic serif (Candice). */
   mode?: "stack" | "line";
   emFont?: string;
+  lineSize?: number; // "line" mode font size (default 64)
+  emScale?: number; // size of *word* relative to the line (default 1.22)
+  emWeight?: number;
 };
 export const DEFAULT_CAP_THEME: CapTheme = { bigFont: HELV, bigWeight: 700, bigSpacing: "-0.03em", smallFont: SF, accent: C.lime };
 const CapThemeCtx = React.createContext<CapTheme>(DEFAULT_CAP_THEME);
@@ -84,13 +87,13 @@ const LineCaption: React.FC<{ g: CapGroup; y: number; th: CapTheme }> = ({ g, y,
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", top: y }}>
-      <div style={{ maxWidth: 900, textAlign: "center", fontFamily: th.bigFont, fontWeight: th.bigWeight, fontSize: 64, letterSpacing: th.bigSpacing, lineHeight: 1.12, color: "#F6F2EA", textShadow: "0 4px 24px rgba(0,0,0,.55)" }}>
+      <div style={{ maxWidth: 900, textAlign: "center", fontFamily: th.bigFont, fontWeight: th.bigWeight, fontSize: th.lineSize ?? 64, letterSpacing: th.bigSpacing, lineHeight: 1.12, color: "#F6F2EA", textShadow: "0 2px 20px rgba(0,0,0,.45)" }}>
         {g.toks.map((t, i) => {
           const em = /^\*.*\*[,.!?:;]*$/.test(t.text);
           const txt = t.text.replace(/\*/g, "");
           const p = interpolate(f, [at(t.s) - 1, at(t.s) + 6], [0, 1], { ...clamp, easing: easeOut });
           return (
-            <span key={i} style={{ display: "inline-block", marginRight: "0.24em", opacity: p, translate: `0 ${(1 - p) * 10}px`, ...(em ? { fontFamily: th.emFont, fontStyle: "italic", fontWeight: 400, fontSize: "1.22em", letterSpacing: "-0.01em", lineHeight: 0.9 } : {}) }}>
+            <span key={i} style={{ display: "inline-block", marginRight: "0.24em", opacity: p, translate: `0 ${(1 - p) * 10}px`, ...(em ? { fontFamily: th.emFont, fontStyle: "italic", fontWeight: th.emWeight ?? 400, fontSize: `${th.emScale ?? 1.22}em`, letterSpacing: "-0.01em", lineHeight: 0.9 } : {}) }}>
               {txt}
             </span>
           );

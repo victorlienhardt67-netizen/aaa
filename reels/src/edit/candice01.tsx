@@ -9,7 +9,7 @@ import words from "./candice01.words.json";
 import { computeKeeps, Word } from "./cut";
 import type { Scene } from "./scene";
 import type { ReelConfig } from "../Reel";
-import { CdConfig, CdDesk, CdEnvelope, CdFrame, CdPage, CommentCTA, TitleOverlay } from "../candice/Scenes";
+import { CdConfig, CdDesk, CdEnvelope, CdFrame, CdPage, CdProfile, CommentCTA, HookTitle } from "../candice/Scenes";
 
 const WORDS = words as Word[];
 const KEEPS = computeKeeps(WORDS, { start: 0.3, end: 36.85 });
@@ -18,22 +18,27 @@ const SCENES: Scene[] = [
   {
     kind: "fc",
     from: 0.3,
-    zooms: [{ at: 0.3, scale: 1.2 }, { at: 1.0, scale: 1.3, push: 40 }],
+    zooms: [{ at: 0.3, scale: 1.14 }, { at: 0.32, scale: 1.34, push: 64 }],
     caps: [
       { from: 0.45, big: "Dis-moi qui il est" },
       { from: 1.1, big: "et je te dis quoi *offrir.*" },
     ],
+    extra: <HookTitle kicker={{ at: 0.35, text: "idées cadeaux · noël" }} title={[{ at: 0.45, text: "Qui" }, { at: 0.75, text: "est-il ?" }]} out={2.3} />,
+  },
+  {
+    kind: "md",
+    from: 2.45,
+    node: <CdProfile plate="plate_entrepreneur.jpg" kicker="profil n°01" name={{ at: 2.5, text: "L'entrepreneur" }} />,
   },
   {
     kind: "fc",
-    from: 2.45,
-    zooms: [{ at: 2.45, scale: 1.36 }, { at: 6.45, scale: 1.24 }],
+    from: 3.3,
+    zooms: [{ at: 3.3, scale: 1.3 }, { at: 6.45, scale: 1.22 }],
     caps: [
       { from: 3.33, big: "dès qu'il a besoin de quelque chose," },
       { from: 4.67, big: "il se l'achète," },
       { from: 5.5, big: "donc tu trouves *jamais* d'idée." },
     ],
-    extra: <TitleOverlay at={2.5} kicker="profil n°01" title="L'entrepreneur" out={6.3} />,
   },
   {
     kind: "fc",
@@ -111,7 +116,7 @@ const SCENES: Scene[] = [
         lead={{ at: 26.7, text: "pour une partie un peu plus" }}
         key1={{ at: 27.7, text: "technique," }}
         pieces={[
-          { at: 28.55, img: "keyboard", x: 120, y: 640, w: 840, from: [-1100, 0], rot: -3, label: { at: 30.0, text: "MX Master" }, anchor: [780, 720], labelPos: [930, 560] },
+          { at: 27.95, img: "keyboard", x: 120, y: 640, w: 840, from: [-1100, 0], rot: -3, label: { at: 30.0, text: "MX Master" }, anchor: [780, 720], labelPos: [930, 560] },
           { at: 30.8, img: "organizer", x: 170, y: 1060, w: 740, from: [1100, 0], rot: 3, label: { at: 31.4, text: "Bellroy" }, anchor: [330, 1260], labelPos: [150, 1560] },
         ]}
         note={{ at: 31.95, text: "le must", pos: [640, 1520] }}
@@ -142,5 +147,5 @@ export const CANDICE01: ReelConfig = {
   scenes: SCENES,
   face: { x: 540, y: 620 },
   flow: true,
-  capTheme: { bigFont: "CDisplay", bigWeight: 500, bigSpacing: "-0.01em", smallFont: "CDisplay", accent: "#F2622E", mode: "line", emFont: "CSerif" },
+  capTheme: { bigFont: "InstrumentSerif", bigWeight: 400, bigSpacing: "-0.01em", smallFont: "InstrumentSerif", accent: "#F2622E", mode: "line", emFont: "InstrumentSerif", lineSize: 76, emScale: 1 },
 };
