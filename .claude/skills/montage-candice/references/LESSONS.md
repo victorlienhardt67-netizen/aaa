@@ -25,4 +25,4 @@
 - Une animation propre à chaque scène, pensée en monteur et en designer.
 - Musique adaptée, SFX légers.
 - Suite prévue : skill utilisable par Candice dans Claude (discussion), questionnaire de style au premier lancement, style repris de ses exemples Pinterest, plaquette à valider, objectif moins de 30 min ; puis e-book.
-- Le rendu de candice02 n'a pas encore été validé par l'utilisateur.
+- **candice02 est validé** : « tout était parfait », animations et changements de couleur compris. Le style ne bouge plus ; on n'adapte que le contenu.
