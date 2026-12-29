@@ -135,7 +135,7 @@ export const ChicPhoto: React.FC = () => {
       <T at={6.1} out={7.1} x={540} y={1210} size={390} it align="center" stagger={1.4}>chic</T>
       <T at={6.72} out={7.1} x={540} y={1610} size={60} align="center" stagger={0.3}>et en même temps</T>
       <T at={7.26} x={540} y={1240} size={76} align="center" stagger={0.4}>particulièrement</T>
-      <T at={7.72} x={540} y={1320} size={326} align="center" stagger={0.8} ls="-0.045em">marquant.</T>
+      <T at={7.72} x={540} y={1320} size={296} align="center" stagger={0.8} ls="-0.04em">marquant.</T>
     </AbsoluteFill>
   );
 };
@@ -231,7 +231,7 @@ export const Cover: React.FC = () => {
       </div>
       <T at={18.8} x={90} y={96} size={70} stagger={0.4}>Il a vraiment son petit côté</T>
       <T at={19.55} x={540} y={1160} size={258} align="center" stagger={0.8} ls="-0.035em">aristocrate</T>
-      <T at={20.36} x={540} y={1395} size={330} it align="center" stagger={1} ls="-0.03em">arrogant</T>
+      <T at={20.36} x={540} y={1410} size={290} it align="center" stagger={1} ls="-0.03em">arrogant</T>
     </AbsoluteFill>
   );
 };
@@ -274,7 +274,7 @@ export const Colorimetry: React.FC = () => {
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(20,10,6,0) 72%, rgba(20,10,6,.6) 100%)" }} />
       <T at={27.0} out={27.95} x={540} y={300} size={92} align="center" color={P.ink} stagger={0.4}>et deux, il respecte</T>
       <T at={28.22} x={540} y={215} size={100} align="center" stagger={0.5}>parfaitement sa</T>
-      <T at={28.76} x={540} y={320} size={236} it align="center" stagger={0.8}>colorimétrie.</T>
+      <T at={28.76} x={540} y={325} size={208} it align="center" stagger={0.8}>colorimétrie.</T>
     </AbsoluteFill>
   );
 };
@@ -287,7 +287,7 @@ export const CarmyIntro: React.FC = () => {
     <AbsoluteFill style={{ background: P.cream, overflow: "hidden", perspective: 1800 }}>
       <Img src={A("s_carmy_cuisine.jpg")} style={{ position: "absolute", height: 1500, left: -1010, top: 0, scale: String(1.16 - 0.1 * o - f * 0.0006), transformOrigin: "72% 25%" }} />
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(27,46,82,0) 50%, #1B2E52 78%)` }} />
-      <T at={29.72} x={540} y={1235} size={440} align="center" stagger={1.4}>Carmy</T>
+      <T at={29.72} x={540} y={1255} size={405} align="center" stagger={1.4}>Carmy</T>
       <T at={30.05} x={540} y={1665} size={110} it align="center">dans The Bear</T>
       {[0, 1].map((s) => (
         <div key={s} style={{ position: "absolute", top: 0, left: s * 540, width: 541, height: 1920, background: "linear-gradient(90deg,#C6CCCD,#E3E6E5 45%,#B9C0C2)", transformOrigin: s ? "100% 50%" : "0% 50%", transform: `rotateY(${(s ? 1 : -1) * o * 100}deg)`, opacity: o > 0.98 ? 0 : 1 }}>
@@ -331,7 +331,7 @@ export const Underneath: React.FC = () => {
   const k = p01(f, 0, 34, Easing.bezier(0.5, 0, 0.1, 1));
   return (
     <AbsoluteFill style={{ background: P.blue, overflow: "hidden" }}>
-      <Img src={A("apron.png")} style={{ position: "absolute", width: 1180, left: -50, top: 230 - 700 * (1 - k), filter: SH }} />
+      <Img src={A("apron.png")} style={{ position: "absolute", width: 1180, left: -50, top: -30 - 560 * (1 - k), filter: SH }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(18,32,60,0) 60%, rgba(18,32,60,.85) 100%)" }} />
       <T at={37.3} x={540} y={1370} size={250} it align="center">en dessous</T>
       <T at={37.62} x={540} y={1640} size={100} align="center" stagger={0.5}>de sa tenue de travail.</T>
@@ -342,19 +342,19 @@ export const Underneath: React.FC = () => {
 /* ============ 14 · the outfit, laid flat, piece by piece ============ */
 export const FlatLay: React.FC = () => {
   const { f, at } = useT();
-  const a = travel(f, at(39.3), 20, -1100), b = travel(f, at(40.95), 22, 1200);
+  const a = travel(f, at(39.18), 18, -1100), b = travel(f, at(40.95), 22, 1200);
   const land = 1 - p01(f, at(40.2), at(40.2) + 14);
   const heavy = f >= at(40.2) ? land * 0.05 : 0;
   return (
     <AbsoluteFill style={{ background: "#B9CBCB", overflow: "hidden" }}>
       <AbsoluteFill style={{ background: "linear-gradient(115deg, rgba(255,255,255,.4), rgba(255,255,255,0) 45%, rgba(20,40,45,.16))" }} />
       {f >= at(40.95) ? <Cut id="tr" src="trousers.png" x={150} y={880} w={345} dy={b.d} vy={b.v} rot={-2 * p01(f, at(41), at(41) + 24)} /> : null}
-      {f >= at(39.3) ? <Cut id="te" src="tee1.png" x={20} y={250} w={620} dy={a.d} vy={a.v} rot={-3} scale={1 + heavy} /> : null}
+      {f >= at(39.18) ? <Cut id="te" src="tee1.png" x={20} y={250} w={620} dy={a.d} vy={a.v} rot={-3} scale={1 + heavy} /> : null}
       <T at={39.2} x={690} y={330} size={66} color={P.ink} stagger={0.4}>un tee-shirt</T>
       <T at={39.95} x={684} y={400} size={176} color="#FFFFFF" stagger={1}>blanc</T>
       <T at={40.2} x={684} y={575} size={176} it color={P.ink} stagger={1}>épais</T>
-      <T at={40.9} x={560} y={1130} size={66} color={P.ink} stagger={0.4}>un pantalon de travail</T>
-      <T at={41.88} x={552} y={1190} size={330} color="#0E0E10" stagger={1.4}>noir.</T>
+      <T at={40.9} x={560} y={1130} size={58} color={P.ink} stagger={0.4}>un pantalon de travail</T>
+      <T at={41.88} x={552} y={1190} size={286} color="#0E0E10" stagger={1.4}>noir.</T>
     </AbsoluteFill>
   );
 };
@@ -431,7 +431,7 @@ export const KendallIntro: React.FC = () => {
   const Y = travel(f, 0, 22, 420);
   return (
     <AbsoluteFill style={{ background: "#8E9AA3", overflow: "hidden" }}>
-      <Img src={A("s_ken_vert.jpg")} style={{ position: "absolute", height: 2100, left: -120 - f * 1.2, top: -60, filter: "blur(9px) brightness(1.02) saturate(.7)" }} />
+      <Img src={A("s_ken_vert.jpg")} style={{ position: "absolute", height: 2100, left: -120 - f * 1.2, top: -60, filter: "blur(9px) brightness(.6) saturate(.8)" }} />
       <div style={{ position: "absolute", left: 540, top: 250, translate: "-50% 0", fontFamily: "InstrumentSerif", fontSize: 330, lineHeight: 1, letterSpacing: `${-0.24 + 0.215 * o}em`, color: P.cream, whiteSpace: "nowrap", opacity: p01(f, 0, 8) }}>Kendall</div>
       <div style={{ position: "absolute", left: 540, top: 540, translate: "-50% 0", fontFamily: "InstrumentSerif", fontStyle: "italic", fontSize: 330, lineHeight: 1, letterSpacing: `${-0.24 + 0.32 * o}em`, color: P.cream, whiteSpace: "nowrap", opacity: p01(f, at(54.15), at(54.15) + 8) }}>Roy</div>
       <Cut id="kr" src="p_kendall_cap.png" x={10} y={790} w={1060} dy={Y.d} vy={Y.v} filter="brightness(1.4) contrast(.95)" scale={0.96 + 0.05 * o} origin="50% 100%" />
@@ -502,18 +502,18 @@ export const PushOut: React.FC = () => {
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#7A5E42" }}>
       <div style={{ position: "absolute", inset: 0, translate: `${-270 * a - 820 * b}px 0` }}>
-        <Cut id="s1" src="p_eddie.png" x={-60} y={640} w={1200} scale={1.04 - 0.1 * a} origin="50% 100%" />
+        <Cut id="s1" src="p_eddie.png" x={-60} y={745} w={1200} scale={1.06 - 0.06 * a} origin="50% 100%" />
       </div>
       <div style={{ position: "absolute", top: 0, bottom: 0, left: x, width: 1080, background: "#A7B0B4", overflow: "hidden" }}>
         <div style={{ position: "absolute", left: -270 * (1 - b) , top: 0, width: 1080, height: 1920 }}>
-          <Cut id="s2" src="p_kendall.png" x={60} y={600} w={1050} filter="brightness(1.55) contrast(.92)" />
+          <Cut id="s2" src="p_kendall.png" x={60} y={625} w={1050} filter="brightness(1.55) contrast(.92)" />
         </div>
       </div>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(25,18,12,.12), rgba(25,18,12,0) 40%, rgba(25,18,12,0) 66%, rgba(25,18,12,.72) 100%)" }} />
       <T at={64.86} out={66.1} x={540} y={200} size={90} align="center" stagger={0.4}>un peu à la</T>
       <T at={65.3} out={66.1} x={540} y={300} size={230} it align="center" stagger={0.7}>Theo James,</T>
       <T at={66.24} x={540} y={210} size={118} align="center" stagger={0.4}>{"mais on s’écarte"}</T>
-      <T at={66.86} x={540} y={320} size={210} it align="center" stagger={0.6}>complètement</T>
+      <T at={66.86} x={540} y={325} size={192} it align="center" stagger={0.6}>complètement</T>
       <T at={67.2} x={540} y={1650} size={118} align="center" stagger={0.5}>du côté anglais.</T>
     </AbsoluteFill>
   );
@@ -522,7 +522,7 @@ export const PushOut: React.FC = () => {
 /* ============ 23 · "old fashion" — silent-film iris on a black & white print ============ */
 export const Iris: React.FC = () => {
   const { f, at } = useT();
-  const o = p01(f, 2, 34, Easing.bezier(0.6, 0, 0.1, 1));
+  const o = p01(f, -2, 24, Easing.bezier(0.5, 0, 0.1, 1));
   const j = Math.floor(f / 2);
   return (
     <AbsoluteFill style={{ background: "#0E0C0A", overflow: "hidden" }}>
@@ -532,29 +532,27 @@ export const Iris: React.FC = () => {
         <AbsoluteFill style={{ background: "radial-gradient(70% 55% at 52% 38%, rgba(0,0,0,0) 55%, rgba(14,12,10,.92) 100%)" }} />
       </div>
       <T at={68.24} x={540} y={1440} size={84} align="center" color="#EADFC8" stagger={0.35}>un côté un petit peu plus</T>
-      <T at={69.72} x={540} y={1530} size={250} it align="center" color="#EADFC8" stagger={0.9}>old fashion</T>
+      <T at={69.72} x={540} y={1535} size={226} it align="center" color="#EADFC8" stagger={0.9}>old fashion</T>
     </AbsoluteFill>
   );
 };
 
-/* ============ 24 · "couleurs assez sourdes" — four muted columns, one piece on each ============ */
+/* ============ 24 · "couleurs assez sourdes" — four muted swatches close like drawers, one piece in each ============ */
 export const MutedColumns: React.FC = () => {
   const { f } = useT();
-  const c = [["#565046", "k_coat.png", 250], ["#7D776C", "k_suede.png", 262], ["#A2917C", "k_loafer.png", 250], ["#3F3A3C", "k_cap.png", 246]] as const;
+  const c = [["#6B6455", "k_coat.png", 330, 1.35], ["#9A9384", "k_suede.png", 470, 1.12], ["#B5A48D", "k_loafer.png", 470, 1.1], ["#575259", "k_cap.png", 440, 1.7]] as const;
   return (
-    <AbsoluteFill style={{ background: "#2C2926", overflow: "hidden" }}>
-      {c.map(([bg, src, w], i) => {
-        const p = p01(f, i * 2 - 3, i * 2 + 18);
-        const s = i % 2 ? 1 : -1;
+    <AbsoluteFill style={{ background: "#2F2A26", overflow: "hidden" }}>
+      {c.map(([bg, src, w, br], i) => {
+        const l = i % 2 === 0, p = p01(f, i * 2 - 4, i * 2 + 14), q = p01(f, i * 2, i * 2 + 26);
         return (
-          <div key={src} style={{ position: "absolute", left: i * 270, top: 0, width: 271, height: 1920, background: bg, translate: `0 ${s * (1 - p) * 1920}px`, overflow: "hidden" }}>
-            <Img src={A(src)} style={{ position: "absolute", width: w, left: (270 - w) / 2, top: "43%", translate: `0 calc(-50% + ${s * (1 - p01(f, i * 2 + 2, i * 2 + 30)) * 380}px)`, filter: SH }} />
+          <div key={src} style={{ position: "absolute", left: l ? 0 : 540, top: i < 2 ? 0 : 680, width: 541, height: 681, background: bg, translate: `${(l ? -1 : 1) * (1 - p) * 560}px 0`, overflow: "hidden" }}>
+            <Img src={A(src)} style={{ position: "absolute", width: w, left: "50%", top: "50%", translate: `calc(-50% + ${(l ? -1 : 1) * (1 - q) * 260}px) -50%`, filter: `brightness(${br}) ${SH}` }} />
           </div>
         );
       })}
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(30,26,22,0) 60%, rgba(30,26,22,.8) 100%)" }} />
-      <T at={71.22} x={540} y={1370} size={120} align="center" stagger={0.4}>Des couleurs assez</T>
-      <T at={71.9} x={540} y={1490} size={270} it align="center" stagger={0.7}>sourdes.</T>
+      <T at={71.22} x={540} y={1400} size={120} align="center" stagger={0.4}>Des couleurs assez</T>
+      <T at={71.9} x={540} y={1510} size={260} it align="center" stagger={0.7}>sourdes.</T>
     </AbsoluteFill>
   );
 };
@@ -568,12 +566,12 @@ export const Fan: React.FC = () => {
   const Y = travel(f, 0, 22, 420);
   return (
     <AbsoluteFill style={{ background: "#EFE8DB", overflow: "hidden" }}>
-      <div style={{ position: "absolute", left: 540, top: 1160, rotate: `${-14 + turn * 62}deg` }}>
+      <div style={{ position: "absolute", left: 560, top: 1330, rotate: `${-14 + turn * 62}deg` }}>
         {cols.map((c, i) => (
-          <div key={c} style={{ position: "absolute", left: -130, top: -1250, width: 260, height: 1250, background: `linear-gradient(90deg, rgba(0,0,0,.16), rgba(255,255,255,.1) 40%, rgba(0,0,0,0)), ${c}`, transformOrigin: "50% 100%", rotate: `${(i - 5.5) * 30 * o}deg`, boxShadow: "0 0 26px rgba(30,20,10,.22)" }} />
+          <div key={c} style={{ position: "absolute", left: -130, top: -1450, width: 290, height: 1450, background: `linear-gradient(90deg, rgba(0,0,0,.16), rgba(255,255,255,.1) 40%, rgba(0,0,0,0)), ${c}`, transformOrigin: "50% 100%", rotate: `${(i - 5.5) * 30 * o}deg`, boxShadow: "0 0 26px rgba(30,20,10,.22)" }} />
         ))}
       </div>
-      <Cut id="fan" src="p_kendall.png" x={90} y={630} w={1040} dy={Y.d} vy={Y.v} filter="brightness(1.6) contrast(.92)" />
+      <Cut id="fan" src="p_kendall.png" x={-10} y={630} w={1060} dy={Y.d} vy={Y.v} filter="brightness(1.6) contrast(.92)" />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(20,14,10,0) 58%, rgba(20,14,10,.86) 92%)" }} />
       <T at={72.45} x={540} y={1370} size={96} align="center" stagger={0.35}>pas un super bon respect</T>
       <T at={74.1} x={540} y={1470} size={218} it align="center" stagger={0.6}>colorimétrie</T>
@@ -604,7 +602,7 @@ export const Loud: React.FC = () => {
   const k = travel(f, 0, 14, -900);
   return (
     <AbsoluteFill style={{ background: P.orange, overflow: "hidden" }}>
-      <Cut id="gl" src="k_glasses.png" x={30} y={560} w={1020} dy={k.d} vy={k.v} rot={-7 + k.d * 0.01} scale={1.02 + f * 0.002} />
+      <Cut id="gl" src="k_glasses.png" x={85} y={575} w={910} dy={k.d} vy={k.v} rot={-7 + k.d * 0.01} scale={1.02 + f * 0.002} />
       <T at={80.24} x={540} y={1200} size={230} it align="center" stagger={0.5}>ça dépend</T>
       <T at={80.55} x={540} y={1430} size={150} align="center" stagger={0.5}>des fois.</T>
     </AbsoluteFill>

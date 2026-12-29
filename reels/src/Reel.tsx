@@ -22,7 +22,7 @@ export type ReelConfig = {
   topShade?: boolean; // darken a repaired top band
   capTheme?: CapTheme; // per-reel caption look (default: validated art direction)
   lowerShade?: boolean; // darken the lower third where a burned-in banner was repaired (captions sit there)
-  matte?: string; // folder of matted frames (NNNNN.webp): lets a scene's `behind` layer live between her and the wall
+  softShade?: boolean; // gentle warm shade under the captions (light clothes)
   music?: { src: string; volume: number };
   sfx?: { at: number; src: string; volume?: number }[]; // at = SOURCE seconds
   flow?: boolean; // fluid scene changes: each scene dissolves in over the previous one with a soft push and focus pull
@@ -110,6 +110,7 @@ export const makeReel = (cfg: ReelConfig) => {
             {s.behind}
           </AbsoluteFill>
           {cfg.topShade ? <TopShade /> : null}
+          {cfg.softShade ? <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(26,17,10,0) 55%, rgba(26,17,10,.5) 68%, rgba(26,17,10,.5) 80%, rgba(26,17,10,.3) 100%)" }} /> : null}
           {cfg.lowerShade ? <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 52%, rgba(0,0,0,.72) 66%, rgba(0,0,0,.78) 100%)" }} /> : null}
         </AbsoluteFill>
         {s.extra}
