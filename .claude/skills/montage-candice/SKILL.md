@@ -5,23 +5,22 @@ description: Monter un Reel 9:16 pour Candice Ryckeboer (mode, habits, idées ca
 
 # Montage Candice — process
 
-L'utilisateur envoie **le brief** et **la vidéo brute**. Tu livres le Reel monté à 100 %, sans validation intermédiaire, sauf s'il manque une image précise (voir §5). Le moteur est `reels/` (Remotion), le même que pour Robin. Seuls la DA, les scènes et les règles changent.
+L'utilisateur envoie **le brief** et **la vidéo brute**. Tu fais valider **une seule chose** : la plaquette des visuels (§4.4). Ensuite tu montes à 100 % sans autre question. Le moteur est `reels/` (Remotion).
 
-Exemple complet, à relire avant chaque montage : `reels/src/edit/candice01.tsx` + `reels/src/candice/Scenes.tsx`.
+**Référence actuelle : `reels/src/edit/candice02.tsx` + `reels/src/candice/Scenes02.tsx`** (« 3 icônes mode de série »). `candice01` est l'ancienne DA. On reprend le niveau et la méthode, jamais les scènes telles quelles.
 
-## 1. Direction artistique (validée)
+## 1. Direction artistique
 
-Son univers est un **bureau d'écrivain la nuit** : rideau noir, laiton, lampe de banquier verte, bois chaud, un carnet orange.
-- **Couleurs** : noir chaud `#141210`, crème `#F4EFE6`, laiton `#C8A96A`, vert bouteille `#1E4A37`. L'orange `#F2622E` est réservé à un seul détail par écran. Jamais de lime, de néon ni de dégradé flashy.
-- **Polices** :
-  - `CDisplay` (Inter Display Light 300 / Medium 500), petite et aérée ;
-  - `CSerif` italique (Liberation Serif) pour LE mot clé.
-  - Sous-titres : une seule ligne centrée (`capTheme.mode: "line"`), mots clés écrits `*mot*` (un astérisque par mot).
-- **Fonds** : toujours une **vraie photo** plein cadre (`public/img/candice/plate_*.jpg`) qui dérive lentement, jamais un aplat ni un décor dessiné en CSS.
-  - Fonds existants : `velvet`, `paper`, `linen`, `desk`, `frame`.
-  - Nouveau fond : Seedream 5 Pro 16:9, recadré au centre avec `tools/plate.py`.
-- **Objets** : photos produit réelles **détourées** (BiRefNet), ombres portées douces, couleurs naturelles.
-- **Texte** : peu de mots, petits, toujours à l'intérieur du cadre utile (marges ≥ 100 px, rien sous y 1750). Le texte sort d'un masque, sans boîte ni pastille.
+Constant d'une vidéo à l'autre :
+- **Typo « Éditorial » (validée)** : Instrument Serif partout, mot clé en italique. Titres énormes (200 à 560 px), petits textes 60 à 120 px. Une ligne ne dépasse pas ~960 px de large.
+- **Sous-titres** : `mode: "line"`, `lineSize: 98`, `capY: 1330`, `softShade: true` (voile chaud, sinon illisible sur vêtement clair). Orthographe et noms propres corrigés d'après le brief.
+- **Mouvement** : §2.
+
+Change à **chaque** vidéo : fonds, matières, palette. Ils viennent du sujet (couleurs de sa pièce, du décor de la série, du vêtement cité). Pas de bibliothèque de fonds.
+
+Rythme : un vrai effet toutes les 3 à 4 s ; jamais un titre simplement posé en haut ; jamais une longue séquence de texte seul.
+
+Hook : l'effet démarre dès la première image, on voit de quoi ça parle, et rien ne couvre son visage ni sa tête.
 
 ## 2. Mouvement (ce qui fait « qualitatif » vs « cheap »)
 
@@ -41,26 +40,20 @@ Son univers est un **bureau d'écrivain la nuit** : rideau noir, laiton, lampe d
 
 ## 4. Process
 
-1. **Brief + transcription.** Transcrire mot à mot (ElevenLabs Scribe, sinon `faster-whisper` small fr) → `src/edit/<id>.words.json` au format `[{t,s,e}]`.
-   - Si la vidéo a déjà des sous-titres incrustés : nettoyer avec `CLEAN_T=140 CLEAN_D=13 python3 -I tools/clean_subs.py src dst y0 y1 x0 x1` en limitant x à la zone du recadrage 9:16. Puis `tools/reframe.py`.
-2. **Cuts auto** selon le brief : `computeKeeps` + `dropWords` (hésitations, répétitions, prises ratées, tout ce que le brief dit d'enlever).
-3. **Plan.** Lister chaque produit ou vêtement cité. Alterner face cam (zooms variés, titre en overlay pour le « profil » ou le thème) et séquences motion, chacune avec un procédé du catalogue jamais utilisé avant dans la vidéo.
-4. **Visuels.** Réutiliser `public/img/candice/` si c'est le même objet. Sinon, générer le produit exact (Seedream 5 Pro, packshot fond neutre) puis détourer (BiRefNet), ou utiliser l'image fournie. Rogner à l'alpha.
-5. **Code** : `src/edit/<id>.tsx` (copier `candice01.tsx`), enregistrer dans `src/Root.tsx`, `npx tsc -p .`.
-6. **QC** : `tools/qc.sh <Id>`. Relire chaque planche :
-   - textes qui débordent ;
-   - restes de sous-titres ;
-   - objets coupés ;
-   - deux scènes qui se ressemblent ;
-   - zone basse Instagram libre.
-7. **Rendu** : `npx remotion render src/index.ts <Id> out/<id>.mp4 --crf=17 --audio-bitrate=256k`. Envoyer le mp4, puis commit + push.
+1. **Transcrire** mot à mot (`tools/transcribe_parakeet.py`) → `src/edit/<id>.words.json`. Corriger noms et accents avec le brief.
+2. **Couper** : `computeKeeps` + `dropWords` (blancs, hésitations, doublons : garder la meilleure prise, hors-brief). Donner la liste de ce qui a été coupé.
+3. **Découper le texte en idées.** Pour chaque phrase, écrire la mise en scène qui la raconte (voir `references/CATALOGUE.md`), avec une animation propre. Personnage ou objet cité = on le **voit** à ce moment-là, avec un traitement différent à chaque fois.
+4. **Plaquette** : chercher de bonnes photos (`tools/grab_images.py`), détourer (`tools/cutout.py`), assembler (`tools/plaquette.py`), envoyer, attendre la validation.
+5. **Passer derrière elle** : `tools/matte.py` sur les seules plages utiles (~1,5 s de calcul par image), puis `behind` dans la scène.
+6. **Son** : musique originale (`tools/make_music_candice02.py` comme base, ambiance qui suit les parties) à ~15 dB sous la voix ; SFX (`tools/make_sfx.py`) seulement sur les vrais mouvements.
+7. **QC** (`tools/qc.sh <Id>`), corriger, puis rendu final.
 
-## 5. Quand demander des images
+Si la source est déjà montée : effacer ses sous-titres (`tools/clean_candice02.py`), puis figer les bords des plages propres (`tools/hold_edges.py`), sinon les anciennes images réapparaissent dans les fondus.
 
-Si elle cite un **vêtement ou un objet précis** (modèle, marque, couleur) que tu ne peux pas représenter fidèlement par génération, ou si le brief dit « mettre la photo du produit » : demander à l'utilisateur les photos produit (fichiers, pas de liens Pinterest/Instagram, bloqués ici). Lister exactement : nom, moment dans la vidéo, ce qu'il faut voir.
+**QC : ce qui a été raté puis corrigé** : sous-titres blancs sur pull clair et dentelle ; dernière lettre d'un titre collée au bord ; nom crème sur ciel pâle ; bord coupé d'un détouré visible ; vêtements sombres trop petits.
 
-## 6. Budget
+## 5. Photos et droits
 
-Comme pour Robin : générer le minimum. Réutiliser les fonds et les objets existants. Un fond ≈ 409 crédits, un détourage ≈ 15.
+Le dépôt est **public** : les photos de séries ou de marques restent dans un dossier ignoré par git (`public/img/candice/c02/`), seules leurs sources sont versionnées. Rester sous ×1,8 d'agrandissement. Une image introuvable en bonne qualité : la demander.
 
 Voir `references/LESSONS.md` pour les retours de l'utilisateur.

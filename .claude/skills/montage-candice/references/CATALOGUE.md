@@ -22,3 +22,24 @@ Composants dans `reels/src/candice/Scenes.tsx`. Temps en secondes SOURCE.
 - **Étiquette prix** en papier kraft accrochée à une ficelle.
 - **Boîte cadeau** qui s'ouvre sur du papier de soie.
 - **Gros plan matière** (maille, cuir, soie) avec loupe.
+
+
+## Mises en scène de candice02 (à réinventer, pas à recopier)
+
+Le principe : l'animation **est** le sens de la phrase.
+
+| Phrase | Mise en scène |
+|---|---|
+| Hook, trois hommes | les trois détourés surgissent derrière elle |
+| « on ne cesse d'en entendre parler » | le prénom défile en boucle sur son mur |
+| discret, chic, marquant | la taille du mot suit l'adjectif |
+| liste de vêtements | carrousel qui tourne, le fond change avec la pièce |
+| « moins de diversité » | la garde-robe se vide, reste un tee-shirt |
+| « tous les matins la même chose » | les jours défilent, le tee-shirt ne bouge pas |
+| « un uniforme » | portant de tee-shirts identiques derrière elle |
+| entrée d'un personnage | portes de cuisine ; mains qui écartent son nom |
+| « plaît pas à tout le monde » | l'image se découpe en lames désaccordées |
+| « on s'écarte de » | un personnage pousse l'autre hors du cadre |
+| « de près » | un seul zoom continu jusque dans la matière |
+| « le luxe qui ne crie pas » puis « ça dépend » | calme, puis le seul écran criard |
+| question finale | les trois portraits se posent au-dessus d'elle |
